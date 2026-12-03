@@ -43,7 +43,7 @@ const faqs = [
   title="How to Compare AI Visibility Services for Chiropractors | ChiroCandy"
   description="Compare ChiroCandy's separate AI visibility offer with SEO. Review proposal scope, ownership, evidence, measurement, and confirmed service limits."
   slug="ai-visibility"
-  dateModified="2026-11-19"
+  dateModified="2026-12-03"
   includeFaqSchema={false}
   includeServiceSchema={false}
   heroTitle="How to Compare AI Visibility Services for Chiropractors"
@@ -74,10 +74,12 @@ const faqs = [
     for your practice.
   </p>
   <p>
-    Two current service boundaries are already public: reporting is supported by internal tools,
-    so client access to a software platform is not included; and booking-readiness work does not
-    imply a new integration or automated appointment booking. The proposal should preserve those
-    limits unless ChiroCandy documents a later change in writing.
+    Two current service boundaries are already public: GetPatients says its
+    <a href="https://getpatients.com/how-it-works/">reporting is supported by internal tools</a>,
+    so client access to a software platform is not included; and its
+    <a href="https://getpatients.com/services/">booking-readiness work</a> does not imply a new
+    integration or automated appointment booking. The proposal should preserve those limits unless
+    ChiroCandy documents a later change in writing.
   </p>
 
   <h2>How should an owner compare AI visibility scope and evidence?</h2>
@@ -101,9 +103,9 @@ const faqs = [
       <tbody>
         <tr>
           <th scope="row">Access and search eligibility</th>
-          <td>Observed crawl controls, canonical URLs, index eligibility, and rendered pages</td>
+          <td>Observed crawl controls, canonical URLs, index and snippet eligibility, rendered pages, and the site's Search generative AI inclusion setting</td>
           <td>A prioritized technical correction list with an owner</td>
-          <td>Changed URL, rendered HTML, and a repeated control check</td>
+          <td>Changed URL, rendered HTML, repeated control checks, and the site-level setting recorded as verified or unverified</td>
           <td>Crawling, indexing, or selection as a source</td>
         </tr>
         <tr>
@@ -143,7 +145,11 @@ const faqs = [
     Google's current <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guidance
     for generative AI features in Search</a> says this work is still SEO: useful original content,
     ordinary search eligibility, crawlable pages, and a clear technical structure remain the
-    foundation. Google also says no special AI text file, forced content chunking, or dedicated
+    foundation. For eligibility in Google's Search generative AI features, a page must be indexed
+    and eligible to appear in Search with a snippet, and the site must be included in those features
+    through its Search Console setting. ChiroCandy's site-level setting was not verified for this
+    review, so a proposal should record that check as unverified until an authorized property owner
+    confirms it. Google also says no special AI text file, forced content chunking, or dedicated
     “AI schema” is required for its generative search features.
   </p>
   <p>
@@ -187,7 +193,7 @@ const faqs = [
   <h2>Which measurement stages should stay separate?</h2>
   <p>A useful report keeps each stage distinct and labels unavailable evidence:</p>
   <ol>
-    <li>a page is crawlable and eligible for ordinary search;</li>
+    <li>a page is crawlable, indexed, and snippet-eligible, with the site's Search generative AI inclusion setting verified where Google reporting is in scope;</li>
     <li>a page receives a platform-reported impression where that report is available;</li>
     <li>the practice is mentioned in a saved answer sample;</li>
     <li>the practice is presented as a recommendation;</li>
@@ -258,7 +264,7 @@ const faqs = [
   }
 
   thead th {
-    background: var(--surface-muted);
+    background: var(--panel);
   }
 
   tbody th {
