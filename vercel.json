@@ -2594,12 +2594,12 @@
     },
     {
       "source": "/callwithamanda/",
-      "destination": "https://api.leadconnectorhq.com/widget/booking/KtP8NudSNwfirKy5Z3ol",
+      "destination": "/schedule-with-amanda/",
       "permanent": false
     },
     {
       "source": "/callwithamanda",
-      "destination": "https://api.leadconnectorhq.com/widget/booking/KtP8NudSNwfirKy5Z3ol",
+      "destination": "/schedule-with-amanda/",
       "permanent": false
     },
     {
@@ -2704,12 +2704,12 @@
     },
     {
       "source": "/callwithtaylor/",
-      "destination": "https://api.leadconnectorhq.com/widget/booking/2pp8E90lqTrV5byIeEqL",
+      "destination": "/schedule-with-taylor/",
       "permanent": false
     },
     {
       "source": "/callwithtaylor",
-      "destination": "https://api.leadconnectorhq.com/widget/booking/2pp8E90lqTrV5byIeEqL",
+      "destination": "/schedule-with-taylor/",
       "permanent": false
     },
     {
@@ -3204,12 +3204,12 @@
     },
     {
       "source": "/callwithtomas/",
-      "destination": "https://api.leadconnectorhq.com/widget/booking/uanEDyRz2Af3ZMiYIG2u",
+      "destination": "/schedule-with-tomas/",
       "permanent": false
     },
     {
       "source": "/callwithtomas",
-      "destination": "https://api.leadconnectorhq.com/widget/booking/uanEDyRz2Af3ZMiYIG2u",
+      "destination": "/schedule-with-tomas/",
       "permanent": false
     },
     {
@@ -3324,12 +3324,12 @@
     },
     {
       "source": "/callwithbrenden/",
-      "destination": "https://brenden.chirocandy.com/schedule-a-call",
+      "destination": "/schedule-with-brenden/",
       "permanent": false
     },
     {
       "source": "/callwithbrenden",
-      "destination": "https://brenden.chirocandy.com/schedule-a-call",
+      "destination": "/schedule-with-brenden/",
       "permanent": false
     },
     {
@@ -3840,6 +3840,15 @@
         {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
+        }
+      ]
+    },
+    {
+      "source": "/schedule-with-(taylor|tomas|amanda|brenden)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }
