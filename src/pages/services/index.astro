@@ -9,7 +9,7 @@ const description =
   'Compare ChiroCandy services by the constraint your established practice needs to solve—visibility, demand, website friction, follow-up, reactivation, or execution capacity.';
 const url = `${SITE.url}/services/`;
 const schema = buildGraph(
-  webPageSchema({ url, name: title, description, dateModified: '2026-11-03' }),
+  webPageSchema({ url, name: title, description, dateModified: '2026-12-09' }),
   breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
     { name: 'Services', url },
@@ -44,6 +44,13 @@ const constraints = [
     href: '/services/search-engine-optimization/',
     readiness: 'Accurate service and location facts, useful pages, and a clear contact or booking path',
     boundary: 'Do not treat completed work as a promised ranking or AI citation.',
+  },
+  {
+    constraint: 'Local patients ask ChatGPT or other AI tools who to see, but your practice rarely appears',
+    startingPoint: 'AI Visibility & AEO',
+    href: '/services/ai-visibility/',
+    readiness: 'Accurate practice information, useful service and location content, and a baseline of local AI search visibility',
+    boundary: 'Track AI recommendations and share of voice separately from bookings and patients. Recommendations are not guaranteed.',
   },
   {
     constraint: 'People are actively searching and you can fund a bounded test',
