@@ -2593,16 +2593,6 @@
       "permanent": false
     },
     {
-      "source": "/callwithamanda/",
-      "destination": "/schedule-with-amanda/",
-      "permanent": false
-    },
-    {
-      "source": "/callwithamanda",
-      "destination": "/schedule-with-amanda/",
-      "permanent": false
-    },
-    {
       "source": "/callwithtravis/",
       "destination": "https://calendly.com/schedule-with-travis/20min",
       "permanent": false
@@ -2673,16 +2663,6 @@
       "permanent": false
     },
     {
-      "source": "/callwithandrew/",
-      "destination": "https://andrew.chirocandy.com/schedule-with-andrew",
-      "permanent": false
-    },
-    {
-      "source": "/callwithandrew",
-      "destination": "https://andrew.chirocandy.com/schedule-with-andrew",
-      "permanent": false
-    },
-    {
       "source": "/sample-videos/",
       "destination": "https://docs.google.com/spreadsheets/d/1YSGE1r1mHZZQbTFcNYyBiapO_k9aetNHlrU6WSAogV8/edit#gid=0",
       "permanent": false
@@ -2700,16 +2680,6 @@
     {
       "source": "/newclient",
       "destination": "https://go.chirocandy.com/newclient",
-      "permanent": false
-    },
-    {
-      "source": "/callwithtaylor/",
-      "destination": "/schedule-with-taylor/",
-      "permanent": false
-    },
-    {
-      "source": "/callwithtaylor",
-      "destination": "/schedule-with-taylor/",
       "permanent": false
     },
     {
@@ -2830,16 +2800,6 @@
     {
       "source": "/callwithrene",
       "destination": "https://calendly.com/rrkasparchirocandy",
-      "permanent": false
-    },
-    {
-      "source": "/callwithhollie/",
-      "destination": "https://hollie.chirocandy.com/strategycall",
-      "permanent": false
-    },
-    {
-      "source": "/callwithhollie",
-      "destination": "https://hollie.chirocandy.com/strategycall",
       "permanent": false
     },
     {
@@ -3203,16 +3163,6 @@
       "permanent": false
     },
     {
-      "source": "/callwithtomas/",
-      "destination": "/schedule-with-tomas/",
-      "permanent": false
-    },
-    {
-      "source": "/callwithtomas",
-      "destination": "/schedule-with-tomas/",
-      "permanent": false
-    },
-    {
       "source": "/parker/",
       "destination": "https://go.chirocandy.com/parker",
       "permanent": false
@@ -3321,16 +3271,6 @@
       "source": "/ai-demo",
       "destination": "https://go.chirocandy.com/ai-demo",
       "permanent": true
-    },
-    {
-      "source": "/callwithbrenden/",
-      "destination": "/schedule-with-brenden/",
-      "permanent": false
-    },
-    {
-      "source": "/callwithbrenden",
-      "destination": "/schedule-with-brenden/",
-      "permanent": false
     },
     {
       "source": "/laser/",
@@ -3773,26 +3713,6 @@
       "permanent": false
     },
     {
-      "source": "/callwithben/",
-      "destination": "https://go.chirocandy.com/schedule-with-ben",
-      "permanent": false
-    },
-    {
-      "source": "/callwithben",
-      "destination": "https://go.chirocandy.com/schedule-with-ben",
-      "permanent": false
-    },
-    {
-      "source": "/callwithryan/",
-      "destination": "https://go.chirocandy.com/schedule-with-ryan",
-      "permanent": false
-    },
-    {
-      "source": "/callwithryan",
-      "destination": "https://go.chirocandy.com/schedule-with-ryan",
-      "permanent": false
-    },
-    {
       "source": "/blog/mastering-chiropractor-facebook-ads/",
       "destination": "/blog/the-future-of-chiropractic-facebook-marketing-emerging-trends-and-strategies-in-2023/",
       "permanent": true
@@ -3845,6 +3765,15 @@
     },
     {
       "source": "/schedule-with-(taylor|tomas|amanda|brenden)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/callwith(amanda|andrew|ben|hollie|ryan|taylor|brenden|tomas)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
