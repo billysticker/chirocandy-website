@@ -82,6 +82,10 @@ export const NAV = {
   ],
   trainings: [
     {
+      href: 'https://getpatients.com/ai-training/replay/',
+      label: 'AI Visibility Training (Replay)',
+    },
+    {
       href: 'https://go.chirocandy.com/next-1-million-training',
       label: 'Your Next $1M',
     },
