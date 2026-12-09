@@ -3842,6 +3842,15 @@
           "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/schedule-with-(taylor|tomas|amanda|brenden)(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
