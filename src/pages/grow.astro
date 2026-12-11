@@ -34,8 +34,9 @@ import { SITE } from '@/lib/site';
         </button>
         <div class="grow-form" id="grow-form-panel" hidden>
           <p id="grow-form-state" class="grow-form-state" role="status">Loading your application…</p>
-          <div id="grow-application-embed" data-tf-live="01M9HRWCYRR31CTV1YZ8N3F995" data-tf-inline-on-mobile></div>
+          <div id="grow-application-embed" data-tf-widget="LXXcIiuI" data-tf-opacity="100" data-tf-inline-on-mobile data-tf-iframe-props="title=Get Patients: Free Practice Growth Audit" data-tf-medium="snippet"></div>
         </div>
+        <p class="grow-fallback" id="grow-fallback" hidden><a href="https://form.typeform.com/to/LXXcIiuI" target="_blank" rel="noopener">Open the application in a new tab</a></p>
       </section>
     </div>
   </section>
@@ -53,6 +54,7 @@ import { SITE } from '@/lib/site';
     const panel = document.getElementById('grow-form-panel');
     const embed = document.getElementById('grow-application-embed');
     const status = document.getElementById('grow-form-state');
+    const fallback = document.getElementById('grow-fallback');
 
     const production = ['chirocandy.com', 'www.chirocandy.com'].includes(location.hostname);
     const consent = () => {
@@ -71,6 +73,7 @@ import { SITE } from '@/lib/site';
     const ready = () => {
       if (embed.querySelector('iframe')) {
         status.hidden = true;
+        fallback.hidden = true;
         return true;
       }
       return false;
@@ -95,10 +98,11 @@ import { SITE } from '@/lib/site';
           script.remove();
           status.hidden = false;
           status.textContent = 'The application could not load. Please tap the application button again.';
+          fallback.hidden = false;
         };
         document.body.append(script);
         setTimeout(() => {
-          if (!ready()) status.textContent = 'The application is taking longer to load. Please refresh the page if it does not appear.';
+          if (!ready()) { status.textContent = 'The application is taking longer to load.'; fallback.hidden = false; }
         }, 12000);
       }
       panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -125,8 +129,11 @@ import { SITE } from '@/lib/site';
   .grow-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
   .grow-form { margin-top: 22px; border-radius: 16px; overflow: hidden; background: #fff; color: #1d2731; scroll-margin-top: 20px; }
   .grow-form[hidden], .grow-form-state[hidden] { display: none; }
+  .grow-fallback { color: var(--muted); font-size: 14px; }
+  .grow-fallback a { color: var(--green); text-decoration: underline; }
+  .grow-fallback[hidden] { display: none; }
   .grow-form-state { margin: 0; padding: 18px 20px; color: #1d2731; }
-  #grow-application-embed { min-height: 500px; }
+  #grow-application-embed { width: 100%; height: 560px; }
   .grow-footer { border-top: 1px solid var(--line); text-align: center; padding: 25px 22px 60px; font-size: 12px; color: var(--muted); }
   .grow-footer nav { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 12px; }
   .grow-footer a { color: #c9d6e6; font-weight: 600; }
@@ -143,6 +150,6 @@ import { SITE } from '@/lib/site';
     .grow-apply { margin-top: 34px; }
     .grow-btn { font-size: 16px; padding: 17px 14px; width: 100%; }
     .grow-funnel { padding-bottom: 44px; }
-    #grow-application-embed { min-height: 500px; }
+    #grow-application-embed { height: 560px; }
   }
 </style>
