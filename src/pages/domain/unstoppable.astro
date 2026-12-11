@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/lib/site';
+
+const title = 'Take Insurance: Are You Leaving Money on the Table?';
+const description = 'Are you collecting everything your chiropractic practice earns? Learn where billing breaks down and how to reduce denials, spot underpayments, and improve collections.';
+const bookingUrl = 'https://calendly.com/hsaboowala-unstoprev/30min';
+const videoSrc = 'https://player.vimeo.com/video/1254660122?dnt=1&title=0&byline=0&portrait=0';
+const takeaways = [
+  'Catch gaps in eligibility checks and benefits verification.',
+  'Spot coding mistakes, denials, and underpayments.',
+  'Follow up on unpaid claims and improve collections.',
+];
+---
+<BaseLayout title={title + ' | ChiroCandy Training'} description={description} canonical="https://chirocandy.com/domain/unstoppable/" hideHeader hideFooter noindex>
+  <section class="training" aria-labelledby="replay-title">
+    <div class="wrap">
+      <header class="hero">
+        <img class="brand" src={SITE.logo} alt="ChiroCandy" width="200" height="34" />
+        <p class="eyebrow">Webinar replay</p>
+        <h1 id="replay-title">Take Insurance: <span>Are You Leaving Money on the Table?</span></h1>
+        <p class="intro">{description}</p>
+        <p class="hosts">Hasnain Saboowala, Unstoppable Revenue <span aria-hidden="true">·</span> Billy Sticker, ChiroCandy</p>
+      </header>
+      <div class="player">
+        <iframe src={videoSrc} title={title} allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="follow-up">
+        <section class="takeaways" aria-labelledby="takeaways-title">
+          <h2 id="takeaways-title">What you’ll learn</h2>
+          <ul>{takeaways.map((item) => <li>{item}</li>)}</ul>
+        </section>
+        <section class="partner" aria-labelledby="partner-title">
+          <h2 id="partner-title">Find out where your billing is leaking revenue</h2>
+          <p>Talk with Hasnain and the Unstoppable Revenue team about a free billing audit.</p>
+          <a class="action primary" href={bookingUrl}>Book a Free Billing Audit</a>
+          <p class="call">Prefer to call? <a href="tel:+19729440631">(972) 944-0631</a></p>
+        </section>
+      </div>
+      <section class="chiro" aria-labelledby="chiro-title">
+        <div><h2 id="chiro-title">Want help growing your practice?</h2><p>Talk with ChiroCandy about your marketing.</p></div>
+        <a class="action secondary" href="/schedule/">Schedule a Call with ChiroCandy</a>
+      </section>
+    </div>
+  </section>
+  <footer class="legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-conditions/">Terms &amp; Conditions</a></footer>
+</BaseLayout>
+<style>
+  .training { background: radial-gradient(1100px 620px at 50% 0%, #0b2546 0%, #04101f 70%); padding: 29px 18px 58px; }
+  .wrap { width: 100%; max-width: 960px; margin: 0 auto; }
+  .hero { text-align: center; margin: 0 0 25px; }
+  .brand { display: block; margin: 0 auto 28px; width: auto; height: 31px; }
+  .eyebrow { margin: 0 0 9px; }
+  h1 { margin: 0 auto; max-width: 900px; font-size: clamp(32px,5.1vw,55px); line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
+  h1 span { color: var(--green); }
+  .intro { margin: 14px auto 8px; max-width: 670px; color: var(--muted); font-size: 16px; text-wrap: pretty; }
+  .hosts { margin: 0; font-size: 13px; color: #c9d6e6; }
+  .hosts span { display: inline-block; margin: 0 4px; }
+  .player { width: 100%; aspect-ratio: 16/9; background:#071c36; overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 1px rgba(150,171,198,.22), 0 24px 65px rgba(0,0,0,.38); }
+  .player iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .follow-up { display: grid; gap: 18px; margin-top: 31px; }
+  .follow-up section, .chiro { min-width: 0; padding: clamp(18px,4vw,30px); border: 1px solid var(--line); border-radius: 16px; background: rgba(12,38,71,.42); }
+  .follow-up h2, .chiro h2 { margin: 0 0 10px; font-size: clamp(22px,3vw,28px); letter-spacing: -.035em; }
+  .takeaways ul { list-style: none; padding: 0; margin: 15px 0 0; color: #c9d6e6; font-size: 15px; }
+  .takeaways li { position: relative; padding-left: 22px; margin: 0 0 10px; }
+  .takeaways li::before { content: ''; width: 7px; height: 7px; background:var(--green); border-radius:50%; position:absolute; left:0; top:.57em; }
+  .partner { border-color: rgba(126,217,87,.35) !important; }
+  .partner p, .chiro p { font-size: 15px; color: var(--muted); margin: 0 0 15px; }
+  .action { display: inline-flex; align-items: center; justify-content:center; min-height: 44px; text-align: center; padding: 10px 16px; border:1px solid transparent; border-radius: 10px; font-size: 14px; font-weight: 750; }
+  .primary { background: var(--green); color: #071825; }
+  .primary:hover { background: #9bf07a; color: #071825; }
+  .secondary { color: var(--white); border-color: rgba(150,171,198,.45); }
+  .secondary:hover { border-color:var(--green); color:var(--green); }
+  .action:focus-visible, .call a:focus-visible, .legal a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+  .partner .call { margin: 10px 0 0; font-size: 13px; }
+  .call a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .chiro { margin-top: 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+  .chiro h2 { font-size: 22px; margin-bottom: 3px; }
+  .chiro p { margin: 0; }
+  .legal { padding: 18px 16px 52px; font-size: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; border-top: 1px solid var(--line); color: #c9d6e6; }
+  @media (min-width: 740px) { .follow-up { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .training {padding-top: 23px;} .brand {height: 26px; margin-bottom: 22px;} .player{border-radius: 12px;} .hosts {font-size:12px;} .action{width:100%;} }
+</style>
