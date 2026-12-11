@@ -28,15 +28,12 @@ import { SITE } from '@/lib/site';
       </div>
       <noscript><p><a href="https://billysticker.wistia.com/s/hmokunf23pbxrtt">Watch the video on Wistia</a>. Enable JavaScript to complete your application.</p></noscript>
 
-      <section class="grow-apply" aria-label="Practice Growth Audit application">
-        <button type="button" class="grow-btn" id="grow-open-form" aria-expanded="false" aria-controls="grow-form-panel">
-          Apply for Your Practice Growth Audit <span aria-hidden="true">→</span>
-        </button>
-        <div class="grow-form" id="grow-form-panel" hidden>
-          <p id="grow-form-state" class="grow-form-state" role="status">Loading your application…</p>
+      <section class="grow-apply" aria-labelledby="grow-apply-title">
+        <h2 id="grow-apply-title">Apply for Your Practice Growth Audit</h2>
+        <div class="grow-form">
           <div id="grow-application-embed" data-tf-widget="LXXcIiuI" data-tf-opacity="100" data-tf-inline-on-mobile data-tf-iframe-props="title=Get Patients: Free Practice Growth Audit" data-tf-medium="snippet"></div>
         </div>
-        <p class="grow-fallback" id="grow-fallback" hidden><a href="https://form.typeform.com/to/LXXcIiuI" target="_blank" rel="noopener">Open the application in a new tab</a></p>
+        <p class="grow-fallback">Form not loading? <a href="https://form.typeform.com/to/LXXcIiuI" target="_blank" rel="noopener">Open the application in a new tab</a>.</p>
       </section>
     </div>
   </section>
@@ -50,11 +47,6 @@ import { SITE } from '@/lib/site';
 <script is:inline>
   (function () {
     const player = document.getElementById('grow-video');
-    const button = document.getElementById('grow-open-form');
-    const panel = document.getElementById('grow-form-panel');
-    const embed = document.getElementById('grow-application-embed');
-    const status = document.getElementById('grow-form-state');
-    const fallback = document.getElementById('grow-fallback');
 
     const production = ['chirocandy.com', 'www.chirocandy.com'].includes(location.hostname);
     const consent = () => {
@@ -70,45 +62,9 @@ import { SITE } from '@/lib/site';
       }
     });
 
-    const ready = () => {
-      if (embed.querySelector('iframe')) {
-        status.hidden = true;
-        fallback.hidden = true;
-        return true;
-      }
-      return false;
-    };
-    const observer = new MutationObserver(ready);
-    observer.observe(embed, { childList: true, subtree: true });
-    button.addEventListener('click', () => {
-      const firstOpen = panel.hidden;
-      panel.hidden = false;
-      button.setAttribute('aria-expanded', 'true');
-      if (firstOpen && consent() && typeof window.gtag === 'function') {
-        window.gtag('event', 'growth_audit_apply_click', { source_path: location.pathname });
-      }
-      if (!document.getElementById('grow-typeform-script')) {
-        status.hidden = false;
-        status.textContent = 'Loading your application…';
-        const script = document.createElement('script');
-        script.id = 'grow-typeform-script';
-        script.src = 'https://embed.typeform.com/next/embed.js';
-        script.async = true;
-        script.onerror = () => {
-          script.remove();
-          status.hidden = false;
-          status.textContent = 'The application could not load. Please tap the application button again.';
-          fallback.hidden = false;
-        };
-        document.body.append(script);
-        setTimeout(() => {
-          if (!ready()) { status.textContent = 'The application is taking longer to load.'; fallback.hidden = false; }
-        }, 12000);
-      }
-      panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    });
   })();
 </script>
+<script is:inline src="https://embed.typeform.com/next/embed.js" async></script>
 <script is:inline src="https://fast.wistia.com/player.js" async></script>
 <script is:inline src="https://fast.wistia.com/embed/5yzz5bl216.js" async type="module"></script>
 
@@ -124,15 +80,10 @@ import { SITE } from '@/lib/site';
   .grow-player wistia-player { display: block; width: 100%; height: 100%; }
   .grow-player wistia-player:not(:defined) { background: center / cover no-repeat url('https://fast.wistia.com/embed/medias/5yzz5bl216/swatch'); }
   .grow-apply { max-width: 960px; margin: 43px auto 0; }
-  .grow-btn { border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; background: linear-gradient(135deg,#9bf07a,#5cbf3e); color: #04230f; font-family: var(--font-body); font-weight: 750; font-size: 19px; line-height: 1.3; border-radius: 12px; padding: 19px 30px; box-shadow: 0 12px 36px rgba(92,191,62,.22); }
-  .grow-btn:hover { box-shadow: 0 15px 45px rgba(92,191,62,.45); }
-  .grow-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
-  .grow-form { margin-top: 22px; border-radius: 16px; overflow: hidden; background: #fff; color: #1d2731; scroll-margin-top: 20px; }
-  .grow-form[hidden], .grow-form-state[hidden] { display: none; }
+  .grow-apply h2 { margin: 0 0 16px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.03em; }
+  .grow-form { border-radius: 16px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
   .grow-fallback { color: var(--muted); font-size: 14px; }
   .grow-fallback a { color: var(--green); text-decoration: underline; }
-  .grow-fallback[hidden] { display: none; }
-  .grow-form-state { margin: 0; padding: 18px 20px; color: #1d2731; }
   #grow-application-embed { width: 100%; height: 560px; }
   .grow-footer { border-top: 1px solid var(--line); text-align: center; padding: 25px 22px 60px; font-size: 12px; color: var(--muted); }
   .grow-footer nav { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -148,8 +99,7 @@ import { SITE } from '@/lib/site';
     .grow-sub { font-size: 14px; margin: 10px 0 16px; }
     .grow-player { border-radius: 12px; }
     .grow-apply { margin-top: 34px; }
-    .grow-btn { font-size: 16px; padding: 17px 14px; width: 100%; }
-    .grow-funnel { padding-bottom: 44px; }
+      .grow-funnel { padding-bottom: 44px; }
     #grow-application-embed { height: 560px; }
   }
 </style>
