@@ -34,7 +34,12 @@
   import { SITE } from '@/lib/site';
   import { initializeConsent } from '@/lib/consent.mjs';
 
-  initializeConsent({ measurementId: SITE.gaMeasurementId, pixelId: SITE.facebookPixelId });
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const directMeta = path === '/grow' || path === '/grow/booked';
+  initializeConsent({
+    measurementId: SITE.gaMeasurementId,
+    pixelId: directMeta ? '' : SITE.facebookPixelId,
+  });
 </script>
 
 <style>
