@@ -53,7 +53,7 @@ export function initializeConsent({ measurementId, pixelId }) {
     google.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.appendChild(google);
 
-    if (window.fbq) return;
+    if (!pixelId || window.fbq) return;
     var fbq = (window.fbq = function () {
       fbq.callMethod ? fbq.callMethod.apply(fbq, arguments) : fbq.queue.push(arguments);
     });

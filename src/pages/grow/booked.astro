@@ -1,8 +1,37 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { PIXEL_ID } from '@/lib/site';
 const title = "You're Booked | ChiroCandy Practice Growth Audit";
 ---
 <BaseLayout title={title} description="Get ready for your ChiroCandy Practice Growth Audit." canonical="https://chirocandy.com/grow/booked/" hideHeader hideFooter noindex>
+  <script is:inline define:vars={{ PIXEL_ID }}>
+    (() => {
+      const booked = location.hash === '#audit-booked';
+      if (location.hash || location.search) {
+        history.replaceState(history.state, '', location.pathname);
+      }
+      if (navigator.globalPrivacyControl === true || window.fbq) return;
+
+      const fbq = (window.fbq = function () {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+        else fbq.queue.push(arguments);
+      });
+      window._fbq ||= fbq;
+      Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] });
+
+      const pixel = document.createElement('script');
+      pixel.async = true;
+      pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(pixel);
+      fbq('init', PIXEL_ID);
+      fbq('trackSingle', PIXEL_ID, 'PageView');
+
+      if (booked) {
+        const eventID = 'cc_schedule_' + crypto.randomUUID();
+        fbq('trackSingle', PIXEL_ID, 'Schedule', {}, { eventID });
+      }
+    })();
+  </script>
 
   <!-- Reference mockup only. No site analytics or booking logic. The main video streams from Wistia.
        VIDEO SWAP: in any breakout frame, replace the .placeholder div with a provider iframe

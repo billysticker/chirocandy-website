@@ -1,3 +1,5 @@
+export const PIXEL_ID = '1677430622530607';
+
 export const SITE = {
   name: 'ChiroCandy Marketing, LLC',
   title: 'ChiroCandy',
@@ -9,7 +11,7 @@ export const SITE = {
   scheduleUrl: '/schedule/',
   email: 'support@chirocandy.com',
   gaMeasurementId: 'G-Q7RJFLCYWB',
-  facebookPixelId: '1677430622530607',
+  facebookPixelId: PIXEL_ID,
   foundingYear: 2015,
   logo: '/images/logo-white.png',
   ogImage: '/images/og-card.jpg',
