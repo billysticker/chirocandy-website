@@ -33,11 +33,6 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
     })();
   </script>
 
-  <!-- Reference mockup only. No site analytics or booking logic. The main video streams from Wistia.
-       VIDEO SWAP: in any breakout frame, replace the .placeholder div with a provider iframe
-       (use the embed URL, a descriptive title, and allowfullscreen; use loading="lazy" for breakouts).
-       Keep the outer .video frame. If using a plain MP4, use <video controls preload="none"> instead.
-       Update each breakout's thumbnail src and alt text when the final list arrives. -->
   <section class="page" aria-labelledby="booked-title">
     <img class="watermark" src="/images/grow-booked/watermark.webp" alt="" aria-hidden="true" width="540" height="540">
     <div class="wrap">
@@ -58,83 +53,6 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
           <li><span class="step-no" aria-hidden="true">3</span>Watch the welcome video</li>
         </ol>
 
-        <section class="breakouts" aria-labelledby="more-videos">
-          <h2 id="more-videos">More Videos Coming Soon</h2>
-          <div class="video-grid">
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-1">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-1.webp" alt="Need to Talk It Over With Someone?" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-2">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-2.webp" alt="Why Marketing Fails for Most Practices" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-3">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-3.webp" alt="Will These Leads Actually Show Up?" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-4">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-4.webp" alt="How We Compare to Other Agencies" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-5">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-5.webp" alt="What Does It Cost?" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-6">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-6.webp" alt="Switching Agencies: What You Keep" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-7">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-7.webp" alt="What We’ll Send You After the Call" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-            <article class="tile">
-              <!-- Replace this thumbnail placeholder with the video embed once supplied. -->
-              <div class="video" id="breakout-8">
-                <div class="placeholder">
-                  <img class="thumb" src="/images/grow-booked/breakout-8.webp" alt="Burned by an Agency Before?" width="800" height="450" decoding="async" loading="lazy">
-                </div>
-              </div>
-
-            </article>
-          </div>
-        </section>
         <section class="client-proof" aria-labelledby="client-proof-title">
           <h2 id="client-proof-title">What practice owners say</h2>
           <p class="proof-context">Selected practice-owner experiences from prior ChiroCandy engagements.</p>
@@ -202,29 +120,21 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
   .video-fallback:hover,.video-fallback:focus-visible{color:var(--green)}
   :global(wistia-player:defined) + .video-fallback{display:none}
   .video iframe,.video video{display:block;width:100%;height:100%;border:0}
-  .placeholder{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#153354 0%,#0b213c 52%,#071628 100%)}
   .steps{margin:24px 0 0;padding:0;display:grid;gap:8px;list-style:none}
   .steps li{display:flex;align-items:center;gap:10px;min-height:45px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(12,38,71,.44);font-size:13px;font-weight:600;text-align:left}
   .step-no{display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:rgba(126,217,87,.14);color:var(--green);font:700 13px/1 var(--heading)}
-  .breakouts{margin:34px 0 0}
   h2{font-size:clamp(23px,3vw,30px);line-height:1.12;letter-spacing:-.03em;margin:0 0 18px}
-  .video-grid{display:grid;gap:14px}
-  .tile{text-align:left;border:1px solid var(--line);border-radius:16px;background:rgba(7,28,54,.69);overflow:hidden;min-width:0}
-  .tile .video{border-radius:0;box-shadow:none}
-  .tile .placeholder{position:relative;isolation:isolate}
-  .tile .thumb{position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;object-fit:cover}
   .closing{margin:28px 0 0;color:var(--muted);font-size:13px}
   .legal{display:flex;justify-content:center;gap:24px;border-top:1px solid var(--line);padding:20px 16px 24px;font-size:12px;font-weight:600;color:#c9d6e6}
   .legal a{color:inherit;text-decoration:none}
   .legal a:hover{color:var(--green);text-decoration:underline}
   .legal a:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:2px}
-  @media(min-width:768px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(min-width:601px){
     .wrap{padding:0 24px}.brand{padding:29px 0 23px}.brand img{height:34px}
     .subline{font-size:17px;margin:12px auto 25px}.video{border-radius:16px}
     .watermark{top:clamp(190px,35vw,525px);left:clamp(-140px,-8vw,-56px);width:clamp(370px,44vw,700px)}
     .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
-    .steps li{justify-content:center}.breakouts{margin-top:43px}.video-grid{gap:20px}
+    .steps li{justify-content:center}
     .page{padding-bottom:44px}.closing{margin-top:34px}
   }
 
