@@ -35,7 +35,7 @@ const schema = buildGraph(
     <div class="container">
       <div class="feedback-intro">
         <h2 id="written-feedback">Written feedback from practice owners</h2>
-        <p>Selected excerpts from emails and texts sent to ChiroCandy. Screenshots are cropped to protect private details. Some messages are from practice staff.</p>
+        <p>Selected excerpts from emails and texts sent to ChiroCandy. Screenshots are shown in full as supplied, with existing redactions preserved. Some messages are from practice staff.</p>
         <p>These are individual accounts from different practices and campaigns. They don’t establish what a new client should expect. Leads, bookings, visits, and starts of care are different measures.</p>
       </div>
       <div class="feedback-list">
@@ -46,7 +46,7 @@ const schema = buildGraph(
               <blockquote><p>{item.quote}</p></blockquote>
               {item.context && <p class="feedback-context">{item.context}</p>}
             </figcaption>
-            <img src={item.src} width={item.width} height={item.height} loading="lazy" decoding="async" alt="Cropped excerpt of the original client message" />
+            <img src={item.src} width={item.width} height={item.height} loading="lazy" decoding="async" alt="Screenshot of the original client message" />
           </figure>
         ))}
       </div>
@@ -62,7 +62,7 @@ const schema = buildGraph(
               <blockquote><p>{item.quote}</p></blockquote>
               {item.context && <p class="feedback-context">{item.context}</p>}
             </figcaption>
-            <img src={item.src} width={item.width} height={item.height} loading="lazy" decoding="async" alt="Cropped excerpt of the original team update" />
+            <img src={item.src} width={item.width} height={item.height} loading="lazy" decoding="async" alt="Screenshot of the original team update" />
           </figure>
         ))}
       </div>
