@@ -80,9 +80,10 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
  .hero-illustration .float-red{width:clamp(43px,4.2vw,61px);right:-7%;bottom:19%;transform:rotate(14deg);background-image:url("https://chirocandy.com/images/grok-patients/red-rectangle.png")}
 }
 
-.ghl-registration{display:block;width:100%;height:100%;border:0;border-radius:8px;background:#04101f}
-.ghl-form-wrap{min-height:800px}
-@media(max-width:480px){.ghl-form-wrap{min-height:900px}}
+.reg-grid .form-card{background:#0a1d34;border:1px solid #53739675;border-radius:20px;padding:19px}
+@media(min-width:760px){.reg-grid .form-card{padding:26px}}
+.ghl-registration{display:block;width:100%;height:640px;border:0;border-radius:8px;background:#0a1d34}
+@media(max-width:480px){.ghl-registration{height:760px}}
 .ghl-fallback{margin:.65rem 0 0}
 </style>
 
@@ -137,7 +138,7 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
       <h2 id="form-title">Save your seat</h2>
       <div class="ghl-form-wrap">
       <iframe src="https://api.leadconnectorhq.com/widget/form/jdC0kYijRBRuu8RY1WsD"
-        class="ghl-registration" style="height:800px" scrolling="no"
+        class="ghl-registration" scrolling="no"
         id="inline-jdC0kYijRBRuu8RY1WsD"
         data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
         data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value=""
