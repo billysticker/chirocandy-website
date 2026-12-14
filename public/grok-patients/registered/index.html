@@ -181,7 +181,7 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   <section class="audit-application" aria-labelledby="audit-application-title">
     <h2 id="audit-application-title">Apply for a Practice Growth Audit</h2>
     <div class="audit-embed">
-      <div class="audit-typeform" data-tf-widget="LXXcIiuI" data-tf-inline-on-mobile aria-label="Practice Growth Audit application"></div>
+      <div class="audit-typeform" data-tf-widget="LXXcIiuI" data-tf-inline-on-mobile data-tf-on-submit="ccGrowLead" data-tf-transitive-search-params="utm_source,utm_medium,utm_campaign,utm_term,utm_content,fbclid,gclid" aria-label="Practice Growth Audit application"></div>
     </div>
     <p class="audit-fallback small">Trouble loading the application? <a href="https://form.typeform.com/to/LXXcIiuI" target="_blank" rel="noopener noreferrer">Open the form in a new tab.</a></p>
   </section>
@@ -195,45 +195,81 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   <div class="cookie-actions"><button class="button secondary" type="button" data-choice="rejected">Reject</button><button class="button" type="button" data-choice="accepted">Accept</button></div>
 </aside>
 <script>
-/* Standalone consent behavior mirrors ChiroCandy's marketing preference.
-   No Pixel on file previews, other hosts, rejected cookies or GPC. */
 (() => {
-  const key='chirocandy-cookie-consent', pixelId='1677430622530607';
+  const key='chirocandy-cookie-consent';
   const live=location.protocol==='https:' && ['chirocandy.com','www.chirocandy.com'].includes(location.hostname);
   const gpc=navigator.globalPrivacyControl===true;
   const banner=document.getElementById('cookie-bar'), manage=document.getElementById('cookie-settings');
-  let saved=null, initialized=false;
+  let saved=null;
   try { saved=localStorage.getItem(key); } catch {}
-  const cleanQuery=[...new URLSearchParams(location.search)].every(([k,v])=>/^(utm_(source|medium|campaign|content|term|id)|fbclid|gclid)$/i.test(k)&&v.length<=180&&!/[@<>&]/.test(v)&&!/(email|phone)=/i.test(v));
-  const pageAllowed=live&&cleanQuery&&!location.hash;
-  function start(){
-    if(initialized||!pageAllowed||gpc||saved!=='accepted') return;
-    initialized=true;
-    if(!window.fbq){
-      const f=window.fbq=function(){ if(f.callMethod) f.callMethod.apply(f,arguments); else f.queue.push(arguments); };
-      window._fbq=window._fbq||f; f.push=f; f.loaded=true; f.version='2.0'; f.queue=[];
-      const s=document.createElement('script'); s.async=true; s.src='https://connect.facebook.net/en_US/fbevents.js';
-      s.referrerPolicy='no-referrer'; document.head.append(s);
-      f('set','autoConfig',false,pixelId); f('init',pixelId); f('track','PageView');
-    }
-  }
-  window.ccWebinarTrack=(name)=>{
-    if(!initialized||saved!=='accepted'||gpc||!window.fbq) return;
-    if(name==='Lead') window.fbq('track','Lead');
-    if(name==='AuditCTAClick') window.fbq('trackCustom','AuditCTAClick');
-  };
   if(!live||gpc) return;
   manage.hidden=false; banner.hidden=saved==='accepted'||saved==='rejected';
   manage.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('button').focus();});
   banner.addEventListener('click',e=>{
     const button=e.target.closest('[data-choice]'); if(!button)return;
-    const was=saved; saved=button.dataset.choice;
+    saved=button.dataset.choice;
     try{localStorage.setItem(key,saved);}catch{}
-    if(saved==='rejected'&&was==='accepted'&&initialized&&typeof window.fbq==='function') window.fbq('consent','revoke');
-    if(saved==='accepted'&&was==='rejected'&&initialized&&typeof window.fbq==='function') window.fbq('consent','grant');
-    banner.hidden=true; start(); manage.focus({preventScroll:true});
+    banner.hidden=true; manage.focus({preventScroll:true});
   });
-  start();
+})();
+</script>
+<script>
+(() => {
+  const PIXEL_ID = '1677430622530607';
+  if (navigator.globalPrivacyControl === true || window.fbq) return;
+
+  const fbq = (window.fbq = function () {
+    if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+    else fbq.queue.push(arguments);
+  });
+  window._fbq ||= fbq;
+  Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] });
+
+  const pixel = document.createElement('script');
+  pixel.async = true;
+  pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  document.head.appendChild(pixel);
+  fbq('init', PIXEL_ID);
+  fbq('trackSingle', PIXEL_ID, 'PageView');
+
+  const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+  const isReload = navEntry ? navEntry.type === 'reload' : false;
+  const regKey = 'cc-grok-reg-sent:' + PIXEL_ID;
+  let regSent = false;
+  try {
+    regSent = Boolean(sessionStorage.getItem(regKey));
+  } catch {}
+  if (!isReload && !regSent) {
+    try {
+      sessionStorage.setItem(regKey, '1');
+    } catch {}
+    const eventID =
+      'cc_reg_' +
+      (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2));
+    fbq('trackSingle', PIXEL_ID, 'CompleteRegistration', { content_name: 'Grok Bot Webinar' }, { eventID });
+  }
+
+  const sent = new Set();
+  window.ccGrowLead = async ({ formId, responseId } = {}) => {
+    if (formId !== 'LXXcIiuI' || !responseId) return;
+    try {
+      const bytes = new TextEncoder().encode('cc-grow-application:' + responseId);
+      const hash = await crypto.subtle.digest('SHA-256', bytes);
+      const eventID =
+        'cc_app_' +
+        Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+
+      if (sent.has(eventID)) return;
+      const key = 'cc-grow-sent:' + PIXEL_ID + ':' + eventID;
+      try {
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+      } catch {}
+      sent.add(eventID);
+
+      fbq('trackSingle', PIXEL_ID, 'SubmitApplication', {}, { eventID });
+    } catch {}
+  };
 })();
 </script>
 <script>
