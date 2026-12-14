@@ -127,6 +127,10 @@ const grokBotWatermark = 'data:image/webp;base64,UklGRshDAABXRUJQVlA4WAoAAAAQAAA
 <script is:inline src="https://fast.wistia.com/embed/5yzz5bl216.js" async type="module"></script>
 
 <style>
+  @font-face{font-family:"Manrope";src:url("/fonts/manrope-latin.woff2") format("woff2");font-style:normal;font-weight:700 800;font-display:swap}
+  .grow-funnel{--font-headline:"Manrope", "Inter Variable", sans-serif}
+  .grow-funnel h1,.grow-funnel h2{font-family:var(--font-headline)}
+
   .grow-funnel { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(1100px 620px at 50% 0%, #0b2546 0%, #04101f 70%); padding-bottom: 64px; }
   .grow-watermark { position: absolute; z-index: -1; top: clamp(190px, 35vw, 525px); left: clamp(-140px, -8vw, -56px); width: clamp(370px, 44vw, 700px); max-width: none; height: auto; opacity: .065; pointer-events: none; user-select: none; }
   .grow-wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; text-align: center; }
