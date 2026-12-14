@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>How to use a Grok Bot to Get New Patients | ChiroCandy</title>
+<meta name="description" content="Turn more of your leads into actual patients.">
+<link rel="canonical" href="https://chirocandy.com/grok-patients/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#04101f;--secondary:#071c36;--panel:rgba(12,38,71,.55);--hair:rgba(150,171,198,.14);--overlay:linear-gradient(180deg,#071c36b8,#04101ff5);--green:#7ed957;--green-dark:#4caf3c;--button:linear-gradient(135deg,#9bf07a,#5cbf3e);--button-text:#04230f;--text:#eaf1fa;--muted:#96abc6;--radius:20px;--shadow:0 24px 66px #0006;--heading:"Manrope",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html{background:var(--navy);scroll-padding-top:1rem;scroll-behavior:smooth} body{min-height:100vh;margin:0;color:var(--text);font:400 1rem/1.55 var(--body);background:radial-gradient(840px 530px at 50% -5%,#0b2546 0%,var(--navy) 75%);display:flex;flex-direction:column}
+a{color:inherit} a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.shell{width:min(100% - 2rem,1180px);margin-inline:auto}.top{padding-block:1.2rem}.brand{display:inline-flex;align-items:center;min-height:44px}.brand img{width:145px;max-width:100%;height:auto;display:block}
+main{flex:1}.eyebrow{display:inline-flex;align-items:center;gap:.52rem;margin:0 0 .8rem;padding:.32rem .68rem;border:1px solid #7ed95750;border-radius:999px;background:#7ed9570d;color:var(--green);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+h1,h2,h3{font-family:var(--heading);margin:0;line-height:1.08;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,6.6vw,4rem);text-wrap:balance}h2{font-size:clamp(1.4rem,3.6vw,2rem);text-wrap:balance}.sub{font-size:clamp(1.03rem,2.1vw,1.2rem);color:var(--muted);margin:.65rem 0 0;text-wrap:balance}.date{color:var(--text);font-size:.92rem;font-weight:600}.hostline,.small{color:var(--muted);font-size:.85rem}
+.panel{border:1px solid var(--hair);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.68rem 1.12rem;border:0;border-radius:12px;background:var(--button);color:var(--button-text);font:700 .96rem/1.2 var(--body);text-align:center;text-decoration:none;cursor:pointer}.button:hover{filter:brightness(1.06)}.button:disabled{opacity:.65;cursor:wait}.secondary{background:var(--secondary);border:1px solid #96abc642;color:var(--text);box-shadow:none}.secondary:hover{background:#0c2849}
+footer{padding:1.4rem 0;margin-top:2rem;border-top:1px solid var(--hair);color:var(--muted);font-size:.76rem}.footer-row{display:flex;gap:.5rem 1.05rem;justify-content:center;align-items:center;flex-wrap:wrap}.footer-row a,.text-button{text-decoration:underline;text-underline-offset:3px}.text-button{font:inherit;color:inherit;padding:0;background:none;border:0;cursor:pointer}
+.cookiebar{position:fixed;z-index:6;right:1rem;bottom:1rem;max-width:min(360px,calc(100% - 2rem));padding:.8rem 1rem;background:#071c36;border:1px solid #96abc640;border-radius:14px;box-shadow:var(--shadow);font-size:.8rem}.cookiebar p{margin:0 0 .6rem;color:var(--muted)}.cookie-actions{display:flex;justify-content:flex-end;gap:.45rem}.cookie-actions .button{min-height:38px;padding:.45rem .7rem;font-size:.76rem}
+.sticky{display:none}.skip{position:absolute;z-index:9;left:.75rem;top:.5rem;transform:translateY(-180%)}.skip:focus{transform:none}
+.reg-grid{display:grid;gap:1rem;padding-top:.25rem;align-items:center}.reg-intro .date{margin:.78rem 0 .28rem}.reg-intro .hostline{margin:0}.form-card{padding:1.05rem;position:relative;border-color:#7ed95742;background:linear-gradient(135deg,#0b2546ed,#071c36e3);scroll-margin-top:1rem}.form-card:before{content:"";position:absolute;top:-1px;left:1.2rem;right:1.2rem;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.75}.form-card h2{margin:0 0 .65rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.fields label,.field{min-width:0}.field{display:block;margin-top:.6rem}label>span:first-child{display:block;margin:0 0 .22rem;font-size:.8rem;font-weight:600}input:not([type=checkbox]){font:inherit;color:var(--text);min-height:43px;width:100%;background:#04101f;border:1px solid #96abc647;border-radius:9px;padding:.45rem .55rem}input[type=checkbox]{width:1.1rem;height:1.1rem;flex:0 0 1.1rem;margin:.13rem 0 0;accent-color:var(--green)}.check{display:flex;align-items:flex-start;gap:.55rem;margin:.7rem 0;color:var(--muted);font-size:.74rem;line-height:1.4}.form-card .button{width:100%} .status{font-size:.84rem;margin:.7rem 0 0;color:var(--muted)}.status[data-error=true]{color:#f5c8b9}.status:empty{display:none}
+.confirm{max-width:750px;padding-top:clamp(1rem,7vw,4.3rem);text-align:center}.confirm h1{font-size:clamp(3rem,8vw,5rem)}.confirm .sub{max-width:35rem;margin-inline:auto}.date-card{margin-top:1.55rem;padding:clamp(1rem,4vw,2.2rem);background:var(--overlay),var(--panel)}.date-card .date{margin:0;font-size:clamp(.9rem,2vw,1.04rem);text-wrap:balance}.calendar{display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;margin-top:1rem}.reminder{margin:1.1rem auto 0}.watch{max-width:1000px}.watch-head{text-align:center;margin:.4rem auto 1.2rem}.watch-head .sub{margin-inline:auto}.player{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 26%,#123357,var(--secondary) 68%);border:1px solid #96abc642;border-radius:var(--radius);box-shadow:var(--shadow)}.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.player-empty{text-align:center;padding:1rem}.player-empty svg{display:block;margin:0 auto .65rem;color:var(--green)}.player-empty p{margin:0;color:var(--muted);font-size:.83rem}.cta{margin-top:1rem;padding:clamp(1rem,4vw,1.8rem);display:flex;gap:.9rem 1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--overlay),var(--panel);border-color:#7ed9573b}.cta .button{flex-shrink:0}.learn,.host{margin-top:1rem;padding:clamp(1rem,4vw,1.65rem)}.learn ul{margin:.7rem 0 0;padding-left:1.25rem;color:var(--muted)}.learn li+li{margin-top:.35rem}.learn li::marker{color:var(--green)}.host{display:flex;gap:1rem;align-items:center}.headshot{margin:0;display:grid;place-items:center;flex:0 0 76px;aspect-ratio:1;border:1px dashed #96abc67a;border-radius:13px;color:var(--muted);text-align:center;font-size:.65rem;padding:.3rem}.host h2{font-size:1.25rem}.host p{margin:.4rem 0 0}.last-cta{text-align:center;margin-top:1.45rem}
+@media(min-width:760px){.top{padding-block:1.7rem}.brand img{width:162px}.reg-grid{grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr);gap:clamp(1.8rem,6vw,5rem);padding-top:clamp(1.1rem,6vw,4.5rem)}.reg-grid h1{text-wrap:initial}.form-card{padding:1.45rem}.watch-head{margin-bottom:1.45rem}}
+@media(max-width:620px){.has-sticky{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.sticky{position:fixed;z-index:4;bottom:0;left:0;right:0;display:grid;grid-template-columns:minmax(0,1fr);padding:.55rem 1rem calc(.55rem + env(safe-area-inset-bottom));background:#04101ff5;border-top:1px solid var(--hair)}.has-sticky .cookiebar{bottom:calc(70px + env(safe-area-inset-bottom))}.calendar .button{flex:1 1 125px}.cta .button{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Same Grok Bot mark as the Grow funnel, softly behind the page. */
+body{position:relative;isolation:isolate;overflow-x:clip}
+body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px);left:clamp(-175px,-13vw,-70px);width:clamp(245px,49vw,650px);aspect-ratio:1;opacity:.065;background:url("https://chirocandy.com/images/grow-booked/watermark.webp") center/contain no-repeat;pointer-events:none}
+
+/* The artwork carries the headline; the right column is reserved for signup. */
+.reg-grid{width:100%;margin-inline:auto;grid-template-columns:minmax(0,1fr);align-items:start;gap:1.05rem;padding-top:0}
+.reg-intro{min-width:0}
+.registration-hero-art{margin:0;border:1px solid #96abc643;border-radius:clamp(12px,2vw,20px);overflow:hidden;background:#071c36;box-shadow:0 12px 34px #020b1766}
+.registration-hero-art img{display:block;width:100%;height:auto}
+.event-details{display:grid;gap:.23rem;padding:.88rem .15rem .12rem}
+.reg-intro .event-details .date{margin:0;font-size:clamp(.91rem,1.55vw,1.04rem);color:var(--text);text-wrap:pretty}
+.event-details time{color:var(--green);font-weight:750}
+.reg-intro .event-details .hostline{margin:0;font-size:.82rem}
+.reg-grid .form-card{width:100%;align-self:start}
+@media(min-width:760px){
+ .reg-grid{grid-template-columns:minmax(0,1.86fr) minmax(300px,1fr);gap:clamp(1.25rem,3.2vw,2.7rem)}
+ .event-details{padding-top:1rem}
+}
+@media(min-width:1000px){.reg-grid .form-card{padding:clamp(1.45rem,2.2vw,1.9rem)}}
+
+.hero-feature{display:grid;gap:clamp(.9rem,2vw,1.5rem);align-items:center;padding:clamp(1.1rem,3vw,1.8rem);border:1px solid #96abc637;border-radius:20px;background:linear-gradient(138deg,#0b2546f5,#071c36f0 75%);box-shadow:0 12px 34px #020b1766}
+.hero-copy{min-width:0}
+.hero-copy h1{font-family:var(--heading);font-weight:800;font-size:clamp(2rem,4.1vw,3.55rem);line-height:1.04;letter-spacing:-.055em;text-wrap:balance}
+.hero-copy h1 span{color:var(--green);white-space:nowrap}
+.hero-copy .sub{font-size:clamp(.92rem,1.3vw,1.06rem);line-height:1.5;margin-top:.85rem;max-width:27ch}
+.hero-illustration{margin:0;position:relative;isolation:isolate;background:radial-gradient(ellipse at 52% 56%,#7ed95720 0%,#0b254646 51%,transparent 72%)}
+.hero-illustration img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 16px #020b1755)}
+@media(min-width:680px) and (max-width:759px), (min-width:1030px){
+ .hero-feature{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr)}
+}
+@media(max-width:759px){.hero-illustration{width:min(100%,19rem);justify-self:center}}
+@media(min-width:760px) and (max-width:1029px){.hero-illustration{width:min(100%,18rem);justify-self:center}}
+
+/* Floating artwork accents: intentionally bright, only on roomy desktops. */
+.hero-illustration .float-mascot{display:none}
+@media(min-width:1120px){
+ .hero-illustration::before,.hero-illustration::after,.hero-illustration .float-mascot{content:"";display:block;position:absolute;z-index:1;pointer-events:none;aspect-ratio:1;background-position:center;background-repeat:no-repeat;background-size:contain;opacity:1;filter:brightness(1.18) saturate(1.13) drop-shadow(0 5px 10px #020b176e)}
+ .hero-illustration::before{width:clamp(47px,5vw,70px);top:0;right:-1%;transform:rotate(12deg);background-image:url("https://chirocandy.com/images/grok-patients/blue-heart.png")}
+ .hero-illustration::after{width:clamp(44px,4.2vw,61px);left:-8%;top:49%;transform:rotate(-13deg);background-image:url("https://chirocandy.com/images/grok-patients/orange-cloud.png")}
+ .hero-illustration .float-teal{width:clamp(41px,4.5vw,66px);top:0;left:-7%;transform:rotate(-14deg);background-image:url("https://chirocandy.com/images/grok-patients/teal-sphere.png")}
+ .hero-illustration .float-purple{width:clamp(34px,3.8vw,56px);top:-6%;left:39%;transform:rotate(17deg);background-image:url("https://chirocandy.com/images/grok-patients/purple-cube.png")}
+ .hero-illustration .float-red{width:clamp(43px,4.2vw,61px);right:-7%;bottom:19%;transform:rotate(14deg);background-image:url("https://chirocandy.com/images/grok-patients/red-rectangle.png")}
+}
+
+.ghl-registration{display:block;width:100%;height:100%;border:0;border-radius:8px;background:#04101f}
+.ghl-form-wrap{min-height:800px}
+@media(max-width:480px){.ghl-form-wrap{min-height:900px}}
+.ghl-fallback{margin:.65rem 0 0}
+</style>
+
+<link rel="icon" type="image/png" href="https://chirocandy.com/images/unstoppable-grokbot.png">
+<link rel="apple-touch-icon" href="https://chirocandy.com/images/unstoppable-grokbot.png">
+<!-- Deploy the accompanying JPG at the absolute URL below so social crawlers can fetch it. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChiroCandy">
+<meta property="og:title" content="How to use a Grok Bot to Get New Patients">
+<meta property="og:description" content="Free live ChiroCandy training with Billy Sticker. Thursday, December 17, 2026 at noon CT on Zoom.">
+<meta property="og:url" content="https://chirocandy.com/grok-patients/">
+<meta property="og:image" content="https://chirocandy.com/images/grok-patients-registration-og-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="ChiroCandy free live training: How to use a Grok Bot to Get New Patients, Thursday, December 17 at noon Central.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to use a Grok Bot to Get New Patients">
+<meta name="twitter:description" content="Free live ChiroCandy training with Billy Sticker. Thursday, December 17, 2026 at noon CT on Zoom.">
+<meta name="twitter:image" content="https://chirocandy.com/images/grok-patients-registration-og-v2.jpg">
+<meta name="twitter:image:alt" content="ChiroCandy free live training: How to use a Grok Bot to Get New Patients, Thursday, December 17 at noon Central.">
+</head>
+<body>
+<!-- Deploy this file as /grok-patients/index.html. Standalone export. -->
+<a class="button skip" href="#main">Skip to content</a>
+<header class="top shell">
+  <a class="brand" href="https://chirocandy.com/" aria-label="ChiroCandy home"><img src="https://chirocandy.com/images/grow-booked/chirocandy-white.png" width="400" height="76" alt="ChiroCandy"></a>
+</header>
+
+<main class="shell" id="main">
+  <div class="reg-grid">
+    <section class="reg-intro" aria-labelledby="webinar-title">
+      <div class="hero-feature">
+        <div class="hero-copy">
+          <p class="eyebrow">Free live training</p>
+          <h1 id="webinar-title">How to use <span>Grok Bot</span> to get more new patients</h1>
+          <p class="sub">Turn more of your leads into actual patients.</p>
+        </div>
+        <figure class="hero-illustration">
+          <img src="https://chirocandy.com/images/grok-patients/billy-figurine-hero.png" width="1200" height="1200" fetchpriority="high" alt="Illustration of Billy Sticker and the ChiroCandy Grok Bot">
+          <span class="float-mascot float-teal" aria-hidden="true"></span>
+          <span class="float-mascot float-purple" aria-hidden="true"></span>
+          <span class="float-mascot float-red" aria-hidden="true"></span>
+        </figure>
+      </div>
+      <div class="event-details">
+        <p class="date"><time datetime="2026-12-17T12:00:00-06:00">Thursday, December 17 at noon CT</time></p>
+        <p class="hostline">60 minutes on Zoom · Hosted by Billy Sticker</p>
+      </div>
+    </section>
+    <section class="panel form-card" id="seat" aria-labelledby="form-title">
+      <h2 id="form-title">Save your seat</h2>
+      <div class="ghl-form-wrap">
+      <iframe src="https://api.leadconnectorhq.com/widget/form/jdC0kYijRBRuu8RY1WsD"
+        class="ghl-registration" style="height:800px" scrolling="no"
+        id="inline-jdC0kYijRBRuu8RY1WsD"
+        data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value=""
+        data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value=""
+        data-form-name="Grok Bot webinar" data-form-id="jdC0kYijRBRuu8RY1WsD"
+        data-height="undefined" data-layout-iframe-id="inline-jdC0kYijRBRuu8RY1WsD"
+        data-cookie-consent="true" data-cookie-consent-provider="auto" title="Grok Bot webinar"></iframe>
+      </div>
+      <p class="ghl-fallback small">Form not loading? <a id="ghl-open-form" href="https://api.leadconnectorhq.com/widget/form/jdC0kYijRBRuu8RY1WsD" target="_blank" rel="noopener noreferrer">Open registration in a new tab.</a></p>
+    </section>
+  </div>
+</main>
+<div class="sticky" id="sticky-cta" data-observe="inline-jdC0kYijRBRuu8RY1WsD" hidden><a class="button" href="#seat">Save My Seat</a></div>
+
+<footer>
+  <div class="footer-row shell"><span>© ChiroCandy</span><a href="https://chirocandy.com/privacy-policy/">Privacy</a><a href="https://chirocandy.com/terms-conditions/">Terms</a><button class="text-button" type="button" id="cookie-settings" hidden>Cookie settings</button></div>
+</footer>
+<aside class="cookiebar" id="cookie-bar" aria-label="Cookie preferences" hidden>
+  <p>Allow marketing cookies? You can register and watch without them.</p>
+  <div class="cookie-actions"><button class="button secondary" type="button" data-choice="rejected">Reject</button><button class="button" type="button" data-choice="accepted">Accept</button></div>
+</aside>
+<script>
+/* Standalone consent behavior mirrors ChiroCandy's marketing preference.
+   No Pixel on file previews, other hosts, rejected cookies or GPC. */
+(() => {
+  const key='chirocandy-cookie-consent', pixelId='1677430622530607';
+  const live=location.protocol==='https:' && ['chirocandy.com','www.chirocandy.com'].includes(location.hostname);
+  const gpc=navigator.globalPrivacyControl===true;
+  const banner=document.getElementById('cookie-bar'), manage=document.getElementById('cookie-settings');
+  let saved=null, initialized=false;
+  try { saved=localStorage.getItem(key); } catch {}
+  const cleanQuery=[...new URLSearchParams(location.search)].every(([k,v])=>/^(utm_(source|medium|campaign|content|term|id)|fbclid|gclid)$/i.test(k)&&v.length<=180&&!/[@<>&]/.test(v)&&!/(email|phone)=/i.test(v));
+  const pageAllowed=live&&cleanQuery&&!location.hash;
+  function start(){
+    if(initialized||!pageAllowed||gpc||saved!=='accepted') return;
+    initialized=true;
+    if(!window.fbq){
+      const f=window.fbq=function(){ if(f.callMethod) f.callMethod.apply(f,arguments); else f.queue.push(arguments); };
+      window._fbq=window._fbq||f; f.push=f; f.loaded=true; f.version='2.0'; f.queue=[];
+      const s=document.createElement('script'); s.async=true; s.src='https://connect.facebook.net/en_US/fbevents.js';
+      s.referrerPolicy='no-referrer'; document.head.append(s);
+      f('set','autoConfig',false,pixelId); f('init',pixelId); f('track','PageView');
+    }
+  }
+  if(!live||gpc) return;
+  manage.hidden=false; banner.hidden=saved==='accepted'||saved==='rejected';
+  manage.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('button').focus();});
+  banner.addEventListener('click',e=>{
+    const button=e.target.closest('[data-choice]'); if(!button)return;
+    const was=saved; saved=button.dataset.choice;
+    try{localStorage.setItem(key,saved);}catch{}
+    if(saved==='rejected'&&was==='accepted'&&initialized&&typeof window.fbq==='function') window.fbq('consent','revoke');
+    if(saved==='accepted'&&was==='rejected'&&initialized&&typeof window.fbq==='function') window.fbq('consent','grant');
+    banner.hidden=true; start(); manage.focus({preventScroll:true});
+  });
+  start();
+})();
+</script>
+<script>
+(() => {
+  const fields=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'];
+  const page=new URL(location.href);
+  const iframe=document.getElementById('inline-jdC0kYijRBRuu8RY1WsD');
+  const vendor=new URL(iframe.getAttribute('src'));
+  for(const field of fields){
+    const value=page.searchParams.get(field);
+    if(value && value.length<=512 && !/[@<>&\u0000-\u001f]/.test(value)) vendor.searchParams.set(field,value);
+  }
+  // The provider script can inspect the parent query. Leave only the intended attribution keys.
+  if(page.search!==vendor.search) {
+    try { history.replaceState(history.state,'',page.pathname+vendor.search+page.hash); } catch {}
+  }
+  if(matchMedia('(max-width:480px)').matches) iframe.style.height='900px';
+  if(iframe.src!==vendor.href) iframe.src=vendor.href;
+  document.getElementById('ghl-open-form').href=vendor.href;
+})();
+</script>
+<script defer src="https://link.msgsndr.com/js/form_embed.js"></script>
+<script>
+(() => {
+  const bar=document.getElementById('sticky-cta');
+  const anchor=document.getElementById(bar.dataset.observe);
+  if(!anchor||!('IntersectionObserver' in window))return;
+  const media=window.matchMedia('(max-width:620px)');
+  let visible=true;
+  function update(){
+    const show=media.matches&&!visible&&document.documentElement.scrollHeight>innerHeight+40;
+    bar.hidden=!show;document.body.classList.toggle('has-sticky',show);
+  }
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();},{threshold:.15}).observe(anchor);
+  media.addEventListener('change',update);
+})();
+</script>
+</body>
+</html>
