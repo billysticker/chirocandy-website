@@ -112,24 +112,13 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
         </section>
         <section class="feedback-gallery" aria-labelledby="feedback-gallery-title">
           <h2 id="feedback-gallery-title">Feedback from practice owners</h2>
-          <div class="feedback-grid">
-            {feedback.filter(item => item.id <= 20).map(item => (
+          <div class="feedback-columns">
+            {feedback.map(item => (
               <figure>
                 <a href={item.src} aria-label={`View full screenshot: ${item.heading}`}>
-                  <img src={item.src} width={item.width} height={item.height} loading="lazy" decoding="async" alt={`Client message: ${item.quote}`} />
+                  <img src={item.src} width={item.width} height={item.height} loading="lazy" decoding="async" alt={`${item.id > 20 ? "Team update" : "Client message"}: ${item.quote}`} />
                 </a>
-                {item.context && <figcaption>{item.context}</figcaption>}
-              </figure>
-            ))}
-          </div>
-          <h3>Campaign updates from our team</h3>
-          <div class="feedback-grid">
-            {feedback.filter(item => item.id > 20).map(item => (
-              <figure>
-                <a href={item.src} aria-label={`View full screenshot: ${item.heading}`}>
-                  <img src={item.src} width={item.width} height={item.height} loading="lazy" decoding="async" alt={`Team update: ${item.quote}`} />
-                </a>
-                {item.context && <figcaption>{item.context}</figcaption>}
+                {(item.id > 20 || item.context) && <figcaption>{item.id > 20 && "ChiroCandy team update."}{item.id > 20 && item.context && " "}{item.context}</figcaption>}
               </figure>
             ))}
           </div>
@@ -203,13 +192,13 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
   @media(min-width:601px){.breakouts{margin-top:43px}.video-grid{gap:20px}}
   @media(min-width:768px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .feedback-gallery{margin-top:clamp(32px,5vw,54px)}
-  .feedback-gallery h3{margin:26px 0 16px;color:var(--white);font-family:var(--heading);font-size:18px}
-  .feedback-grid{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:start}
-  .feedback-grid figure{margin:0;min-width:0}
-  .feedback-grid a,.feedback-grid img{display:block}
-  .feedback-grid img{width:100%;height:auto;border-radius:6px}
-  .feedback-grid figcaption{margin:7px 0 0;color:#a8bbd2;font-size:12px;line-height:1.5;text-align:left}
-  .feedback-grid a:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:6px}
+  .feedback-columns{column-count:1;column-gap:14px}
+  .feedback-columns figure{display:inline-block;vertical-align:top;width:100%;margin:0 0 14px;break-inside:avoid}
+  .feedback-columns a,.feedback-columns img{display:block}
+  .feedback-columns img{width:100%;height:auto;border-radius:6px}
+  .feedback-columns figcaption{margin:7px 0 0;color:#a8bbd2;font-size:12px;line-height:1.5;text-align:left}
+  .feedback-columns a:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:6px}
   .feedback-gallery .proof-disclaimer{margin-top:20px}
-  @media(min-width:768px){.feedback-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(min-width:600px){.feedback-columns{column-count:2}}
+  @media(min-width:900px){.feedback-columns{column-count:3}}
 </style>
