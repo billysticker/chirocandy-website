@@ -63,6 +63,12 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
 @media(max-width:759px){.hero-illustration{width:min(100%,19rem);justify-self:center}}
 @media(min-width:760px) and (max-width:1029px){.hero-illustration{width:min(100%,18rem);justify-self:center}}
 
+/* Two compact, static hero mascots on mobile. Preserve the five-icon desktop arrangement. */
+@media(max-width:759px){
+ .hero-illustration::before,.hero-illustration::after{content:"";display:block;position:absolute;z-index:1;pointer-events:none;aspect-ratio:1;background-position:center;background-repeat:no-repeat;background-size:contain;filter:brightness(1.15) saturate(1.08) drop-shadow(0 4px 8px #020b176e)}
+ .hero-illustration::before{width:clamp(39px,11vw,51px);top:0;right:0;transform:rotate(12deg);background-image:url("https://chirocandy.com/images/grok-patients/blue-heart.png")}
+ .hero-illustration::after{width:clamp(35px,9vw,44px);left:0;top:41%;transform:rotate(-13deg);background-image:url("https://chirocandy.com/images/grok-patients/orange-cloud.png")}
+}
 /* Floating artwork accents: intentionally bright, only on roomy desktops. */
 .hero-illustration .float-mascot{display:none}
 @media(min-width:1120px){
