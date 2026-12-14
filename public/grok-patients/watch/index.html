@@ -33,6 +33,12 @@ footer{padding:1.4rem 0;margin-top:2rem;border-top:1px solid var(--hair);color:v
 /* Same Grok Bot mark as the Grow funnel, softly behind the page. */
 body{position:relative;isolation:isolate;overflow-x:clip}
 body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px);left:clamp(-175px,-13vw,-70px);width:clamp(245px,49vw,650px);aspect-ratio:1;opacity:.065;background:url("https://chirocandy.com/images/grow-booked/watermark.webp") center/contain no-repeat;pointer-events:none}
+
+.audit-application{margin-top:1.2rem;padding:clamp(1rem,4vw,1.8rem);scroll-margin-top:1rem}
+.audit-application h2{margin-bottom:.9rem}
+.audit-embed,.audit-typeform{width:100%;min-width:0;min-height:470px}
+.audit-typeform{height:min(680px,82vh)}
+.audit-fallback{margin-bottom:0}
 </style>
 
 <link rel="icon" type="image/png" href="https://chirocandy.com/images/unstoppable-grokbot.png">
@@ -74,9 +80,12 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
     </div>
     <button class="button" id="start-training" type="button" hidden>Load training video</button>
   </div>
-  <section class="panel cta" aria-labelledby="audit-title">
-    <h2 id="audit-title">Want help putting this to work in your practice?</h2>
-    <a class="button" id="primary-audit" data-audit-cta href="https://calendly.com/d/d4nt-v2k-4b7/practice-growth-audit" target="_blank" rel="noopener noreferrer">Book Your Practice Growth Audit</a>
+  <section class="panel audit-application" id="practice-growth-audit" aria-labelledby="audit-application-title">
+    <h2 id="audit-application-title">Apply for a Practice Growth Audit</h2>
+    <div class="audit-embed">
+      <div class="audit-typeform" data-tf-widget="LXXcIiuI" data-tf-inline-on-mobile aria-label="Practice Growth Audit application"></div>
+    </div>
+    <p class="audit-fallback small">Trouble loading the application? <a href="https://form.typeform.com/to/LXXcIiuI" data-audit-cta target="_blank" rel="noopener noreferrer">Open the form in a new tab.</a></p>
   </section>
   <section class="panel learn" aria-labelledby="learn-title">
     <h2 id="learn-title">What you'll learn</h2>
@@ -86,9 +95,9 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
     <div class="headshot">[PLACEHOLDER: headshot]</div>
     <div><h2 id="host-title">Billy Sticker, ChiroCandy</h2><p class="small">[PLACEHOLDER: one-line bio]</p></div>
   </section>
-  <div class="last-cta"><a class="button" data-audit-cta href="https://calendly.com/d/d4nt-v2k-4b7/practice-growth-audit" target="_blank" rel="noopener noreferrer">Book Your Practice Growth Audit</a></div>
+
 </main>
-<div class="sticky" id="sticky-cta" data-observe="primary-audit" hidden><a class="button" data-audit-cta href="https://calendly.com/d/d4nt-v2k-4b7/practice-growth-audit" target="_blank" rel="noopener noreferrer">Book Your Audit</a></div>
+<div class="sticky" id="sticky-cta" data-observe="practice-growth-audit" hidden><a class="button" data-audit-cta data-audit-cta href="#practice-growth-audit">Apply for an Audit</a></div>
 
 <footer>
   <div class="footer-row shell"><span>© ChiroCandy</span><a href="https://chirocandy.com/privacy-policy/">Privacy</a><a href="https://chirocandy.com/terms-conditions/">Terms</a><button class="text-button" type="button" id="cookie-settings" hidden>Cookie settings</button></div>
@@ -122,7 +131,6 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   }
   window.ccWebinarTrack=(name)=>{
     if(!initialized||saved!=='accepted'||gpc||!window.fbq) return;
-    if(name==='Lead') window.fbq('track','Lead');
     if(name==='AuditCTAClick') window.fbq('trackCustom','AuditCTAClick');
   };
   if(!live||gpc) return;
@@ -180,5 +188,6 @@ const VIDEO_EMBED_URL='[PLACEHOLDER: training video embed URL]';
   media.addEventListener('change',update);
 })();
 </script>
+<script async src="https://embed.typeform.com/next/embed.js"></script>
 </body>
 </html>

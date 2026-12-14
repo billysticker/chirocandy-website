@@ -73,6 +73,9 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
  .hero-illustration .float-purple{width:clamp(34px,3.8vw,56px);top:-6%;left:39%;transform:rotate(17deg);background-image:url("https://chirocandy.com/images/grok-patients/purple-cube.png")}
  .hero-illustration .float-red{width:clamp(43px,4.2vw,61px);right:-7%;bottom:19%;transform:rotate(14deg);background-image:url("https://chirocandy.com/images/grok-patients/red-rectangle.png")}
 }
+
+.ghl-registration{display:block;width:100%;height:770px;border:0;border-radius:12px;background:#071c36}
+.ghl-fallback{margin:.65rem 0 0}
 </style>
 
 <link rel="icon" type="image/png" href="https://chirocandy.com/images/unstoppable-grokbot.png">
@@ -124,24 +127,18 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
     </section>
     <section class="panel form-card" id="seat" aria-labelledby="form-title">
       <h2 id="form-title">Save your seat</h2>
-      <!-- WEBBY: FORM ACTION / GHL EMBED GOES HERE. Submit must create/update the contact in HighLevel (GHL) and register them for the Zoom webinar. -->
-      <!-- Replace the action with an approved HTTPS POST endpoint. It must return HTTP 2xx with JSON {"success":true} only after both steps succeed. Prefer same-origin, server-side GHL and Zoom; no API keys in this file. Enforce consent, input validation, deduplication, and abuse protection on the server. If replacing with an embed, wire its verified success callback before tracking or redirect. -->
-      <form id="registration-form" action="[WEBBY_FORM_ACTION]" method="post">
-        <div class="fields">
-          <label for="first-name"><span>First name</span><input id="first-name" name="first_name" autocomplete="given-name" maxlength="80" required></label>
-          <label for="last-name"><span>Last name</span><input id="last-name" name="last_name" autocomplete="family-name" maxlength="80" required></label>
-        </div>
-        <label class="field" for="email"><span>Email</span><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
-        <label class="field" for="phone"><span>Mobile phone</span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></label>
-        <label class="check"><input name="sms_consent" type="checkbox" value="true"><span>I agree to receive text messages from ChiroCandy about this training, including reminders. Msg and data rates may apply. Reply STOP to opt out. Consent is not a condition of registration.</span></label>
-        <button class="button" id="seat-cta" type="submit" disabled>Save My Seat</button>
-        <p class="status" id="form-status" role="status" aria-live="polite"></p>
-        <noscript><p class="small">JavaScript is required to register through this form.</p></noscript>
-      </form>
+      <iframe src="https://api.leadconnectorhq.com/widget/form/jdC0kYijRBRuu8RY1WsD"
+        class="ghl-registration" height="770" scrolling="no"
+        id="inline-jdC0kYijRBRuu8RY1WsD"
+        data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow"
+        data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate"
+        data-form-name="Grok Bot webinar" data-form-id="jdC0kYijRBRuu8RY1WsD"
+        data-height="770" title="Grok Bot webinar registration"></iframe>
+      <p class="ghl-fallback small">Form not loading? <a id="ghl-open-form" href="https://api.leadconnectorhq.com/widget/form/jdC0kYijRBRuu8RY1WsD" target="_blank" rel="noopener noreferrer">Open registration in a new tab.</a></p>
     </section>
   </div>
 </main>
-<div class="sticky" id="sticky-cta" data-observe="seat-cta" hidden><a class="button" href="#seat">Save My Seat</a></div>
+<div class="sticky" id="sticky-cta" data-observe="inline-jdC0kYijRBRuu8RY1WsD" hidden><a class="button" href="#seat">Save My Seat</a></div>
 
 <footer>
   <div class="footer-row shell"><span>© ChiroCandy</span><a href="https://chirocandy.com/privacy-policy/">Privacy</a><a href="https://chirocandy.com/terms-conditions/">Terms</a><button class="text-button" type="button" id="cookie-settings" hidden>Cookie settings</button></div>
@@ -173,11 +170,6 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
       f('set','autoConfig',false,pixelId); f('init',pixelId); f('track','PageView');
     }
   }
-  window.ccWebinarTrack=(name)=>{
-    if(!initialized||saved!=='accepted'||gpc||!window.fbq) return;
-    if(name==='Lead') window.fbq('track','Lead');
-    if(name==='AuditCTAClick') window.fbq('trackCustom','AuditCTAClick');
-  };
   if(!live||gpc) return;
   manage.hidden=false; banner.hidden=saved==='accepted'||saved==='rejected';
   manage.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('button').focus();});
@@ -194,54 +186,24 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
 </script>
 <script>
 (() => {
-  const form=document.getElementById('registration-form'), phone=document.getElementById('phone');
-  const status=document.getElementById('form-status'), button=form.querySelector('button[type=submit]');
-  let pending=false, didRegister=false;
-  button.disabled=false;
-  const phoneCheck=()=>{
-    const raw=phone.value.trim(), digits=raw.replace(/\D/g,'');
-    const ok=/^\+?[\d\s().-]+$/.test(raw)&&digits.length>=10&&digits.length<=15;
-    phone.setCustomValidity(raw&&!ok?'Enter a valid mobile phone number, including area code.':'');
-  };
-  phone.addEventListener('input',phoneCheck);
-  form.addEventListener('submit',async event=>{
-    event.preventDefault();
-    if(pending||didRegister) return;
-    phoneCheck();
-    if(!form.reportValidity())return;
-    const raw=form.getAttribute('action');
-    if(!raw||raw==='[WEBBY_FORM_ACTION]'){
-      status.textContent='[PLACEHOLDER: Registration endpoint has not been connected.]';status.dataset.error='true';return;
-    }
-    let endpoint;
-    try{endpoint=new URL(raw,location.href);}catch{
-      status.textContent='Registration is temporarily unavailable.';status.dataset.error='true';return;
-    }
-    if((endpoint.protocol!=='https:'&&!(endpoint.origin===location.origin&&location.hostname==='localhost'))||endpoint.username||endpoint.password){
-      status.textContent='Registration is temporarily unavailable.';status.dataset.error='true';return;
-    }
-    pending=true;var registered=false;
-    button.disabled=true;button.textContent='Saving your seat…';status.dataset.error='false';status.textContent='Submitting registration.';
-    const payload=new FormData(form);
-    const smsOptIn=form.elements.sms_consent.checked;
-    payload.set('sms_consent',smsOptIn?'true':'false');
-    try{
-      const response=await fetch(endpoint,{method:'POST',body:payload,headers:{Accept:'application/json'},credentials:endpoint.origin===location.origin?'same-origin':'omit',redirect:'error'});
-      const result=await response.json();
-      if(!response.ok||result.success!==true)throw Error('Unconfirmed registration');
-      registered=true;didRegister=true;
-      try{sessionStorage.setItem('cc-grok-patients-sms-opt-in',smsOptIn?'yes':'no');}catch{}
-      status.textContent='Your seat is saved. Opening confirmation.';
-      try{window.ccWebinarTrack?.('Lead');}catch{}
-      location.assign('/grok-patients/registered');
-    }catch{
-      status.dataset.error='true';status.textContent='We couldn’t confirm your registration. Please check your inbox before trying again.';
-    }finally{
-      if(!registered){pending=false;button.disabled=false;button.textContent='Save My Seat';}
-    }
-  });
+  const fields=['utm_source','utm_medium','utm_campaign','utm_content','fbclid'];
+  const page=new URL(location.href);
+  const iframe=document.getElementById('inline-jdC0kYijRBRuu8RY1WsD');
+  const vendor=new URL(iframe.getAttribute('src'));
+  for(const field of fields){
+    const value=page.searchParams.get(field);
+    if(value && value.length<=512 && !/[@<>&\u0000-\u001f]/.test(value)) vendor.searchParams.set(field,value);
+  }
+  // The provider script can inspect the parent query. Leave only the intended attribution keys.
+  if(page.search!==vendor.search) {
+    try { history.replaceState(history.state,'',page.pathname+vendor.search+page.hash); } catch {}
+  }
+  if(iframe.src!==vendor.href) iframe.src=vendor.href;
+  document.getElementById('ghl-open-form').href=vendor.href;
 })();
-
+</script>
+<script defer src="https://link.msgsndr.com/js/form_embed.js"></script>
+<script>
 (() => {
   const bar=document.getElementById('sticky-cta');
   const anchor=document.getElementById(bar.dataset.observe);
