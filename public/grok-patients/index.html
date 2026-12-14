@@ -159,40 +159,46 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   <div class="cookie-actions"><button class="button secondary" type="button" data-choice="rejected">Reject</button><button class="button" type="button" data-choice="accepted">Accept</button></div>
 </aside>
 <script>
-/* Standalone consent behavior mirrors ChiroCandy's marketing preference.
-   No Pixel on file previews, other hosts, rejected cookies or GPC. */
 (() => {
-  const key='chirocandy-cookie-consent', pixelId='1677430622530607';
+  const key='chirocandy-cookie-consent';
   const live=location.protocol==='https:' && ['chirocandy.com','www.chirocandy.com'].includes(location.hostname);
   const gpc=navigator.globalPrivacyControl===true;
   const banner=document.getElementById('cookie-bar'), manage=document.getElementById('cookie-settings');
-  let saved=null, initialized=false;
+  let saved=null;
   try { saved=localStorage.getItem(key); } catch {}
-  const cleanQuery=[...new URLSearchParams(location.search)].every(([k,v])=>/^(utm_(source|medium|campaign|content|term|id)|fbclid|gclid)$/i.test(k)&&v.length<=180&&!/[@<>&]/.test(v)&&!/(email|phone)=/i.test(v));
-  const pageAllowed=live&&cleanQuery&&!location.hash;
-  function start(){
-    if(initialized||!pageAllowed||gpc||saved!=='accepted') return;
-    initialized=true;
-    if(!window.fbq){
-      const f=window.fbq=function(){ if(f.callMethod) f.callMethod.apply(f,arguments); else f.queue.push(arguments); };
-      window._fbq=window._fbq||f; f.push=f; f.loaded=true; f.version='2.0'; f.queue=[];
-      const s=document.createElement('script'); s.async=true; s.src='https://connect.facebook.net/en_US/fbevents.js';
-      s.referrerPolicy='no-referrer'; document.head.append(s);
-      f('set','autoConfig',false,pixelId); f('init',pixelId); f('track','PageView');
-    }
-  }
   if(!live||gpc) return;
   manage.hidden=false; banner.hidden=saved==='accepted'||saved==='rejected';
   manage.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('button').focus();});
   banner.addEventListener('click',e=>{
     const button=e.target.closest('[data-choice]'); if(!button)return;
-    const was=saved; saved=button.dataset.choice;
+    saved=button.dataset.choice;
     try{localStorage.setItem(key,saved);}catch{}
-    if(saved==='rejected'&&was==='accepted'&&initialized&&typeof window.fbq==='function') window.fbq('consent','revoke');
-    if(saved==='accepted'&&was==='rejected'&&initialized&&typeof window.fbq==='function') window.fbq('consent','grant');
-    banner.hidden=true; start(); manage.focus({preventScroll:true});
+    banner.hidden=true; manage.focus({preventScroll:true});
   });
-  start();
+})();
+</script>
+<script>
+(() => {
+  const PIXEL_ID = '1677430622530607';
+  if (navigator.globalPrivacyControl === true || window.fbq) return;
+
+  const fbq = (window.fbq = function () {
+    if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+    else fbq.queue.push(arguments);
+  });
+  window._fbq ||= fbq;
+  Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] });
+
+  const pixel = document.createElement('script');
+  pixel.async = true;
+  pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  document.head.appendChild(pixel);
+  fbq('init', PIXEL_ID);
+  fbq('trackSingle', PIXEL_ID, 'PageView');
+  fbq('trackSingle', PIXEL_ID, 'ViewContent', {
+    content_name: 'Grok Bot Webinar Registration',
+    content_category: 'Webinar',
+  });
 })();
 </script>
 <script>
