@@ -3,6 +3,16 @@ import feedback from '@/data/written-client-feedback.json';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { PIXEL_ID } from '@/lib/site';
 const faqMedia = 'https://chirocandy-grow-faq-media.vercel.app/audit-faq-v1';
+const wistiaFaqVideos = [
+  { id: '3aqfjzacq0', title: 'Do I Need Someone Else on the Call?' },
+  { id: '754byyrykg', title: 'Why Does Marketing Fail for So Many Practices?' },
+  { id: 'tea8gykr4b', title: 'Will the Leads That Book Actually Show Up?' },
+  { id: '69yuid89b5', title: 'Why Are Referrals the Highest-Quality Leads?' },
+  { id: 'j8qwrh8gb7', title: 'How Do We Compare With Other Agencies?' },
+  { id: 'r5pij0q2fg', title: 'What Does It Cost?' },
+  { id: 'aacsq1x23f', title: 'What Happens to My Website, Domain, and Contract if I Switch?' },
+  { id: 'inkygeux8z', title: 'Been Burned by Other Agencies?' },
+];
 const faqVideos = [
   { id: 'tech', title: 'Do I Need to Be Good with Tech?' },
   { id: 'ai-safety', title: 'Is AI Safe to Use in My Practice?' },
@@ -63,6 +73,20 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
         <section class="breakouts" aria-labelledby="more-videos">
           <h2 id="more-videos">Frequently asked questions</h2>
           <div class="video-grid">
+            {wistiaFaqVideos.map(({ id, title }) => (
+              <article class="tile">
+                <div class="video">
+                  <iframe
+                    src={`https://fast.wistia.net/embed/iframe/${id}?autoPlay=false&doNotTrack=true`}
+                    title={title}
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="fullscreen; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </article>
+            ))}
             {faqVideos.map(({ id, title }) => (
               <article class="tile">
                 <div class="video">
@@ -188,6 +212,7 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
   .video-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
   .tile{text-align:left;border:1px solid var(--line);border-radius:16px;background:rgba(7,28,54,.69);overflow:hidden;min-width:0}
   .tile .video{border-radius:0;box-shadow:none}
+  .tile iframe{display:block;width:100%;height:100%;border:0}
   .tile video{width:100%;height:100%;object-fit:contain;background:#071c36}
   @media(min-width:601px){.breakouts{margin-top:43px}.video-grid{gap:20px}}
   @media(min-width:768px){.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
