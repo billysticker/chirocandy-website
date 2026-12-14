@@ -175,7 +175,7 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
       <a class="button secondary" href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=How+to+use+a+Grok+Bot+to+Get+New+Patients&amp;startdt=2026-12-17T18%3A00%3A00Z&amp;enddt=2026-12-17T19%3A00%3A00Z&amp;body=Your+Zoom+link+is+in+your+email.&amp;location=Zoom" target="_blank" rel="noopener noreferrer">Outlook</a>
     </div>
   </section>
-    <p class="reminder small" id="reminder">Your Zoom link is in your inbox now. We'll email a reminder before we start.</p>
+    <p class="reminder small" id="reminder">Watch your inbox. Your Zoom link is on its way. We'll email a reminder before we start.</p>
     <p class="reply-note small">Can't find the email? Check spam or promotions. Then hit reply with your biggest new patient question.</p>
   </section>
   <section class="audit-application" aria-labelledby="audit-application-title">
@@ -216,12 +216,13 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
       s.referrerPolicy='no-referrer'; document.head.append(s);
       f('set','autoConfig',false,pixelId); f('init',pixelId); f('track','PageView');
     }
+    const leadKey='cc-grok-patients-registered-lead-v1';
+    try {
+      if(sessionStorage.getItem(leadKey)==='1') return;
+      sessionStorage.setItem(leadKey,'1');
+    } catch {}
+    window.fbq('trackSingle',pixelId,'Lead');
   }
-  window.ccWebinarTrack=(name)=>{
-    if(!initialized||saved!=='accepted'||gpc||!window.fbq) return;
-    if(name==='Lead') window.fbq('track','Lead');
-    if(name==='AuditCTAClick') window.fbq('trackCustom','AuditCTAClick');
-  };
   if(!live||gpc) return;
   manage.hidden=false; banner.hidden=saved==='accepted'||saved==='rejected';
   manage.addEventListener('click',()=>{banner.hidden=false;banner.querySelector('button').focus();});
@@ -235,13 +236,6 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   });
   start();
 })();
-</script>
-<script>
-try {
-  if (sessionStorage.getItem('cc-grok-patients-sms-opt-in')==='yes') {
-    document.getElementById('reminder').textContent="Your Zoom link is in your inbox now. We'll text and email a reminder before we start.";
-  }
-} catch {}
 </script>
 <script>
 (() => {
