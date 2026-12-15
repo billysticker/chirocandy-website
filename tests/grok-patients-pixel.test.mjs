@@ -26,11 +26,16 @@ function runPageScripts(relativePath, { gpc = false, navType = 'navigate', sessi
     focus() {},
     addEventListener: (_, fn) => listeners.manage.push(fn),
   };
-  const window = { location: new URL(url) };
+  const navigations = [];
+  const timers = [];
+  const location = new URL(url);
+  location.assign = (target) => navigations.push(target);
+  const window = { location };
   const document = {
     head: { appendChild: (el) => appendedScripts.push(el.src) },
     createElement: () => ({}),
     getElementById: (id) => (id === 'cookie-bar' ? banner : id === 'cookie-settings' ? manage : null),
+    querySelectorAll: () => [],
   };
   const localStorage = {
     getItem: (k) => (localStore.has(k) ? localStore.get(k) : null),
@@ -61,6 +66,10 @@ function runPageScripts(relativePath, { gpc = false, navType = 'navigate', sessi
     URLSearchParams,
     Date,
     Math,
+    setTimeout: (fn, delay) => {
+      timers.push({ fn, delay });
+      return timers.length;
+    },
   };
 
   for (const code of scripts) {
@@ -73,7 +82,7 @@ function runPageScripts(relativePath, { gpc = false, navType = 'navigate', sessi
   };
 
   const queue = () => (window.fbq ? JSON.parse(JSON.stringify(window.fbq.queue.map((args) => Array.from(args)))) : []);
-  return { html, window, appendedScripts, queue, clickChoice };
+  return { html, window, appendedScripts, navigations, timers, queue, clickChoice };
 }
 
 test('/grok-patients/ loads Meta Pixel directly and fires PageView + ViewContent without double-firing on consent click', () => {

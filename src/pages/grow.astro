@@ -83,42 +83,100 @@ const grokBotWatermark = 'data:image/webp;base64,UklGRshDAABXRUJQVlA4WAoAAAAQAAA
 </script>
 <script is:inline define:vars={{ PIXEL_ID }}>
   (() => {
-    if (navigator.globalPrivacyControl === true || window.fbq) return;
+    const ATTRIBUTION_PARAMS = [
+      'utm_source',
+      'utm_medium',
+      'utm_campaign',
+      'utm_term',
+      'utm_content',
+      'fbclid',
+      'gclid',
+    ];
+    const REDIRECT_DELAY_MS = 600;
+    const gpc = navigator.globalPrivacyControl === true;
 
-    const fbq = (window.fbq = function () {
-      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
-      else fbq.queue.push(arguments);
-    });
-    window._fbq ||= fbq;
-    Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] });
+    if (!gpc && !window.fbq) {
+      const fbq = (window.fbq = function () {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+        else fbq.queue.push(arguments);
+      });
+      window._fbq ||= fbq;
+      Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] });
 
-    const pixel = document.createElement('script');
-    pixel.async = true;
-    pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.appendChild(pixel);
-    fbq('init', PIXEL_ID);
-    fbq('trackSingle', PIXEL_ID, 'PageView');
+      const pixel = document.createElement('script');
+      pixel.async = true;
+      pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(pixel);
+      fbq('init', PIXEL_ID);
+      fbq('trackSingle', PIXEL_ID, 'PageView');
+    }
+
+    const buildAttributionQuery = () => {
+      const current = new URLSearchParams(location.search);
+      const next = new URLSearchParams();
+      for (const key of ATTRIBUTION_PARAMS) {
+        const value = current.get(key);
+        if (value && value.length <= 200 && !/[@<>]/.test(value)) next.set(key, value);
+      }
+      return next.toString();
+    };
+
+    const fallbackQuery = buildAttributionQuery();
+    if (fallbackQuery && typeof document.querySelectorAll === 'function') {
+      document.querySelectorAll('a[href^="https://form.typeform.com/to/LXXcIiuI"]').forEach((link) => {
+        try {
+          const url = new URL(link.getAttribute('href'));
+          new URLSearchParams(fallbackQuery).forEach((value, key) => {
+            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+          });
+          link.setAttribute('href', url.toString());
+        } catch {}
+      });
+    }
+
+    const buildBookedUrl = () => {
+      const query = buildAttributionQuery();
+      return '/grow/booked/' + (query ? '?' + query : '') + '#audit-booked';
+    };
 
     const sent = new Set();
+    let redirecting = false;
     window.ccGrowLead = async ({ formId, responseId } = {}) => {
       if (formId !== 'LXXcIiuI' || !responseId) return;
-      try {
-        const bytes = new TextEncoder().encode('cc-grow-application:' + responseId);
-        const hash = await crypto.subtle.digest('SHA-256', bytes);
-        const eventID =
-          'cc_app_' +
-          Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
 
-        if (sent.has(eventID)) return;
-        const key = 'cc-grow-sent:' + PIXEL_ID + ':' + eventID;
+      let pixelFired = false;
+      if (!gpc && typeof window.fbq === 'function') {
         try {
-          if (sessionStorage.getItem(key)) return;
-          sessionStorage.setItem(key, '1');
-        } catch {}
-        sent.add(eventID);
+          const bytes = new TextEncoder().encode('cc-grow-application:' + responseId);
+          const hash = await crypto.subtle.digest('SHA-256', bytes);
+          const eventID =
+            'cc_app_' +
+            Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
 
-        fbq('trackSingle', PIXEL_ID, 'SubmitApplication', {}, { eventID });
-      } catch {}
+          const key = 'cc-grow-sent:' + PIXEL_ID + ':' + eventID;
+          let alreadySent = sent.has(eventID);
+          if (!alreadySent) {
+            try {
+              if (sessionStorage.getItem(key)) alreadySent = true;
+              else sessionStorage.setItem(key, '1');
+            } catch {}
+          }
+          if (!alreadySent) {
+            sent.add(eventID);
+            window.fbq('trackSingle', PIXEL_ID, 'SubmitApplication', {}, { eventID });
+            pixelFired = true;
+          }
+        } catch {}
+      }
+
+      if (redirecting) return;
+      redirecting = true;
+      const destination = buildBookedUrl();
+      if (pixelFired) {
+        setTimeout(() => location.assign(destination), REDIRECT_DELAY_MS);
+      } else {
+        location.assign(destination);
+      }
     };
   })();
 </script>
