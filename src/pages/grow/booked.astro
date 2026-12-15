@@ -20,9 +20,25 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
 <BaseLayout title={title} description="Get ready for your ChiroCandy Practice Growth Audit." canonical="https://chirocandy.com/grow/booked/" hideHeader hideFooter noindex>
   <script is:inline define:vars={{ PIXEL_ID }}>
     (() => {
-      const booked = location.hash === '#audit-booked';
+      const ATTRIBUTION_PARAMS = [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+        'fbclid',
+        'gclid',
+      ];
+      const booked = location.hash === '#audit-booked' && window.top === window.self;
       if (location.hash || location.search) {
-        history.replaceState(history.state, '', location.pathname);
+        const current = new URLSearchParams(location.search);
+        const kept = new URLSearchParams();
+        for (const key of ATTRIBUTION_PARAMS) {
+          const value = current.get(key);
+          if (value && value.length <= 200 && !/[@<>]/.test(value)) kept.set(key, value);
+        }
+        const query = kept.toString();
+        history.replaceState(history.state, '', location.pathname + (query ? '?' + query : ''));
       }
       if (navigator.globalPrivacyControl === true || window.fbq) return;
 
