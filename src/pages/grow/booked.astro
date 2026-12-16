@@ -30,6 +30,7 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
         'gclid',
       ];
       const booked = location.hash === '#audit-booked' && window.top === window.self;
+      const offerPageBooking = new URLSearchParams(location.search).getAll('utm_source').includes('offer-page');
       if (location.hash || location.search) {
         const current = new URLSearchParams(location.search);
         const kept = new URLSearchParams();
@@ -56,7 +57,7 @@ const title = "You're Booked | ChiroCandy Practice Growth Audit";
       fbq('init', PIXEL_ID);
       fbq('trackSingle', PIXEL_ID, 'PageView');
 
-      if (booked) {
+      if (booked && !offerPageBooking) {
         const eventID = 'cc_schedule_' + crypto.randomUUID();
         fbq('trackSingle', PIXEL_ID, 'Schedule', {}, { eventID });
       }
