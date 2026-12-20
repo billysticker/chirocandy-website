@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AmBQc2tSmZmIDNbh2uOeCIGHgjABnk0MWoLqtVYr3Rc='; style-src 'sha256-asZO9b2YuSB39Fax7a2o+G7ZqVK8fd+rGLRktj14huc='; img-src 'self'; frame-src https://api.fortispay.com https://chirocandy.com/grok-patients/offer/ https://chirocandy.com/grok-patients/deposit/declined/; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZoKbxuCwOh3eYPbGEmI6xgmAzINBfTSXNgmthcD7pgA='; style-src 'sha256-asZO9b2YuSB39Fax7a2o+G7ZqVK8fd+rGLRktj14huc='; img-src 'self'; frame-src https://api.fortispay.com https://chirocandy.com/grok-patients/deposit/audit/ https://chirocandy.com/grok-patients/deposit/declined/; base-uri 'none'; form-action 'none'">
   <title>$500 Priority Deposit | ChiroCandy</title>
   <style>
     :root{color-scheme:dark;--navy:#04101f;--panel:#0d2744;--white:#eaf1fa;--muted:#c2d3e7;--green:#7ed957;--edge:#345271}
@@ -58,7 +58,7 @@
             document.getElementById("fortis-direct").inert = false;
           }, { once: true });
           const origin = "https://api.fortispay.com";
-          const audit = "https://chirocandy.com/grok-patients/offer/#audit-application";
+          const audit = "https://chirocandy.com/grok-patients/deposit/audit/";
           const decline = "https://chirocandy.com/grok-patients/deposit/declined/";
           let redirected = false;
           window.addEventListener("message", (event) => {
