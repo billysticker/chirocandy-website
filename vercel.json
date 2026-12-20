@@ -2,6 +2,16 @@
   "installCommand": "npm install --legacy-peer-deps",
   "redirects": [
     {
+      "source": "/grok-offer",
+      "destination": "https://docs.google.com/document/d/1nLUBw67cFRgmz5ofCshNC-kH3cmEmPHl-5UVDwPWXy4/edit?usp=sharing",
+      "permanent": false
+    },
+    {
+      "source": "/grok-offer/",
+      "destination": "https://docs.google.com/document/d/1nLUBw67cFRgmz5ofCshNC-kH3cmEmPHl-5UVDwPWXy4/edit?usp=sharing",
+      "permanent": false
+    },
+    {
       "source": "/chiropractic-marketing/geo-for-chiropractors/",
       "destination": "/blog/geo-for-chiropractors/",
       "permanent": true
