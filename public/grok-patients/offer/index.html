@@ -111,6 +111,7 @@ html{scroll-behavior:smooth}
 .purchase-option p{font-size:15px;line-height:1.5;color:#c9d6e6;margin:0 0 16px}
 .purchase-option a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;max-width:100%;padding:9px 16px;margin-top:auto;border:1px solid transparent;border-radius:8px;font-weight:700;font-size:15px;text-align:center;text-decoration:none}
 .purchase-option .pay-action{background:#7ed957;color:#04230f}
+.purchase-option button.pay-action:disabled{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:9px 16px;margin-top:auto;border:1px solid transparent;border-radius:8px;opacity:.65;font:700 15px Inter,system-ui,sans-serif;cursor:not-allowed}
 .purchase-option .call-action{border-color:#9eb5cd;color:#fff}
 .purchase-option a:hover{text-decoration:underline}
 .purchase-option a:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -199,19 +200,19 @@ body>.wrap{padding-bottom:clamp(28px,5vw,58px)}
 <div class="cont"><h3>A <b>90-day program</b></h3><p class="prog">We build it, manage it with you, then hand everything over at day 90 with a team of Grok bots.</p><h3 class="inc">Included for 12 months</h3><ul><li>AICA chatbot</li><li>AI voice agent</li><li>HIPAA-enabled ChatCandy sub-account</li><li>Authority Press Releases</li></ul></div></section>
 </div>
 <div class="offer-close"><div class="close-inner">
-<div class="band"><p class="spots">12 spots</p><h2>For this offer, we're only accepting 12 offices, based on our onboarding capacity. Sign up before <span>December 31</span> for the bonuses.</h2><p>We get started as soon as you sign up.</p><p>Once those offices are onboarded, we can see about opening more spots, but we won't guarantee the Fast Start bonuses.</p><a class="pill" href="#next-steps">Get Started</a></div>
+<div class="band"><p class="spots">12 spots</p><h2>For this offer, we're only accepting 12 offices, based on our onboarding capacity. Sign up before <span>December 31</span> for the bonuses.</h2><p>We get started as soon as you sign up.</p><p>Once those offices are onboarded, we can see about opening more spots, but we won't guarantee the Fast Start bonuses.</p><a class="pill" href="#next-steps">See Your Options</a></div>
 <section class="next-steps" id="next-steps" aria-labelledby="next-steps-title">
-  <h2 id="next-steps-title">Next steps</h2>
+  <h2 id="next-steps-title">Choose Your Next Step</h2>
   <div class="purchase-options">
     <div class="purchase-option">
-      <h3>Ready to get started?</h3>
-      <p>Pay once through our secure checkout.</p>
-      <a class="pay-action" href="https://api.fortispay.com/hostedpaymentpage?id=11f1fafd7022ba3aaa616abc&amp;data=U2FsdGVkX18xMWYxZmFmZPedPDcpsjh9sOsULI99elEuoojm0lKz5HvsyA4AceFzry9yyVehEAAig96cc7weag%3D%3D" referrerpolicy="no-referrer">Pay in Full · $6,800</a>
+      <h3>Get Priority With a $500 Deposit</h3>
+      <p>Get priority for one of the 12 spots with a fully refundable deposit. After payment, complete your Practice Growth Audit and schedule a call with our team.</p>
+      <button class="pay-action" type="button" disabled>Pay $500 Refundable Deposit</button>
     </div>
     <div class="purchase-option">
-      <h3>Want to talk first?</h3>
-      <p>Schedule a call with our team. It includes a free Practice Growth Audit.</p>
-      <a class="call-action" href="#audit-application">Schedule a Call</a>
+      <h3>Start With a Free Audit</h3>
+      <p>Complete your free Practice Growth Audit and schedule a call with our team. No deposit required.</p>
+      <a class="call-action" href="#audit-application">Start My Free Audit</a>
     </div>
   </div>
   <div class="offer-form" id="audit-application">
