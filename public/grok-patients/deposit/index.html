@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-t2HlmjztI/jnUS5s3IHPV6vEjHAECuE9Oo6FxcxNYgw='; style-src 'sha256-ocfCW6r33Bh/u1U3UJ3kXyRF/LxnNM+9VaPXh+tbkKk='; img-src 'self'; frame-src https://api.fortispay.com https://chirocandy.com/grok-patients/offer/; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JN7i6O9nM+V2eEga4uXjuxopcOAuSDSTt3bokMEVGnA='; style-src 'sha256-ocfCW6r33Bh/u1U3UJ3kXyRF/LxnNM+9VaPXh+tbkKk='; img-src 'self'; frame-src https://api.fortispay.com https://chirocandy.com/grok-patients/offer/; base-uri 'none'; form-action 'none'">
   <title>$500 Priority Deposit | ChiroCandy</title>
   <style>
     :root{color-scheme:dark;--navy:#04101f;--panel:#0d2744;--white:#eaf1fa;--muted:#c2d3e7;--green:#7ed957;--edge:#345271}
@@ -72,8 +72,10 @@
             const { status_id: status, type_id: type, transaction_amount: amount } = response;
             const approved = status === 101 || status === "101";
             const sale = type === 20 || type === "20";
-            const fixedAmount = amount === 500 || (typeof amount === "string" && /^500(?:\.0{1,2})?$/.test(amount));
-            if (!approved || !sale || !fixedAmount) return;
+            const isFixedAmount = (value) => value === 500 || (typeof value === "string" && /^500(?:\.0{1,2})?$/.test(value));
+            const partial = response.reason_code_id === 1201 || response.reason_code_id === "1201";
+            const authMatches = !Object.hasOwn(response, "auth_amount") || isFixedAmount(response.auth_amount);
+            if (!approved || !sale || partial || !isFixedAmount(amount) || !authMatches) return;
 
             // Continue the UI only. Confirm the actual transaction in Fortis.
             redirected = true;
