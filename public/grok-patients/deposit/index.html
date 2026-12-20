@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AmBQc2tSmZmIDNbh2uOeCIGHgjABnk0MWoLqtVYr3Rc='; style-src 'sha256-asZO9b2YuSB39Fax7a2o+G7ZqVK8fd+rGLRktj14huc='; img-src 'self'; frame-src https://api.fortispay.com https://chirocandy.com/grok-patients/offer/ https://chirocandy.com/grok-patients/deposit/declined/; base-uri 'none'; form-action 'none'">
+  <title>$500 Priority Deposit | ChiroCandy</title>
+  <style>
+    :root{color-scheme:dark;--navy:#04101f;--panel:#0d2744;--white:#eaf1fa;--muted:#c2d3e7;--green:#7ed957;--edge:#345271}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;grid-template-rows:1fr auto;background:radial-gradient(ellipse at 50% 0%,#163a61 0%,#0a213a 48%,var(--navy) 82%);color:var(--white);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+    main{width:min(100% - 28px,760px);margin:0 auto;padding:clamp(26px,6vw,60px) 0 clamp(34px,6vw,64px)}
+    header{text-align:center;max-width:630px;margin:auto}
+    .brand{width:clamp(160px,31vw,225px);height:auto;display:block;margin:0 auto 26px}
+    .review{margin:0 auto 16px;color:#ffd885;border:1px solid #755d32;border-radius:9px;padding:7px 10px;background:#332717;font-size:.88rem}
+    .fallback{margin:9px 0 0;color:var(--muted);font-size:.88rem}
+    .program{margin:0 0 9px;color:var(--green);font-size:.84rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+    h1,h2,p{margin:0}
+    h1{font-family:Manrope,Inter,system-ui,sans-serif;font-size:clamp(1.94rem,5.9vw,3.18rem);line-height:1.1;letter-spacing:-.04em}
+    h1 span{color:var(--green);white-space:nowrap}
+    .intro{max-width:485px;margin:13px auto 0;color:var(--muted);font-size:clamp(.98rem,2.8vw,1.08rem)}
+    .checkout{margin:28px auto 0;padding:clamp(12px,3vw,24px);border:1px solid var(--edge);border-radius:18px;background:var(--panel);box-shadow:0 18px 44px #020a15a1}
+    .checkout h2{font-size:1.18rem;line-height:1.25;margin-bottom:5px}
+    .checkout .privacy-note{font-size:.9rem;color:var(--muted)}
+    .checkout-frame{display:block;width:100%;height:970px;border:0;border-radius:10px;background:#fff;margin-top:16px}
+    @media(max-width:540px){.checkout-frame{height:1040px}}
+    .fallback a{color:var(--green);text-underline-offset:3px}
+    .steps{margin:18px auto 0;text-align:center;color:var(--muted);font-size:.92rem}
+    footer{border-top:1px solid var(--edge);background:#071a30;text-align:center;padding:22px 14px;color:var(--muted);font-size:.9rem}
+    footer nav{display:flex;justify-content:center;column-gap:18px;row-gap:2px;flex-wrap:wrap}
+    footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--green);text-underline-offset:3px}
+    footer p{margin-top:6px}
+    a:focus-visible,iframe:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="brand" src="/images/logo-white.png" alt="ChiroCandy">
+      <p class="review" id="preview-note" hidden>Review only. Payments are disabled on this preview.</p>
+      <p class="program">12-Week Patient Acquisition System</p>
+      <h1>Get Priority With a <span>$500 Deposit</span></h1>
+      <p class="intro">Your deposit is fully refundable and gives your practice priority for one of the 12 spots.</p>
+    </header>
+    <section class="checkout" aria-labelledby="checkout-title">
+      <h2 id="checkout-title">Secure Fortis Checkout</h2>
+      <p class="privacy-note">Fortis processes your payment. ChiroCandy does not collect your card details on this page.</p>
+      <p class="fallback">If the form does not load, <a id="fortis-direct" inert href="https://api.fortispay.com/hostedpaymentpage?id=11f1fc92f093b908ba217892&amp;data=U2FsdGVkX18xMWYxZmM5Mg94dNPlE5tXlCoZL475BaHsWXu83HP%2FHgRDSfOKva5wuR11HHpzIE26cDgc87DJpQ%3D%3D" referrerpolicy="no-referrer">open checkout directly on Fortis</a>. If you already submitted payment, check your receipt before trying again.</p>
+      <script>
+        (() => {
+          const isLive = ["chirocandy.com", "www.chirocandy.com"].includes(window.location.hostname);
+          if (!isLive) document.getElementById("preview-note").hidden = false;
+          window.addEventListener("DOMContentLoaded", () => {
+            if (!isLive) return;
+            document.getElementById("fortis-checkout").inert = false;
+            document.getElementById("fortis-direct").inert = false;
+          }, { once: true });
+          const origin = "https://api.fortispay.com";
+          const audit = "https://chirocandy.com/grok-patients/offer/#audit-application";
+          const decline = "https://chirocandy.com/grok-patients/deposit/declined/";
+          let redirected = false;
+          window.addEventListener("message", (event) => {
+            if (!isLive || redirected || event.origin !== origin) return;
+            const iframe = document.getElementById("fortis-checkout");
+            if (!iframe || event.source !== iframe.contentWindow) return;
+
+            let response = event.data;
+            if (typeof response === "string") {
+              if (response.length > 65000) return;
+              try { response = JSON.parse(response); } catch { return; }
+            }
+            if (!response || typeof response !== "object" || Array.isArray(response)) return;
+            if (!Object.hasOwn(response, "status_id") || !Object.hasOwn(response, "type_id") ||
+                !Object.hasOwn(response, "transaction_amount")) return;
+
+            const { status_id: status, type_id: type, transaction_amount: amount } = response;
+            const sale = type === 20 || type === "20";
+            if (!sale) return;
+            const isFixedAmount = (value) => value === 500 || (typeof value === "string" && /^500(?:\.0{1,2})?$/.test(value));
+            const isZero = (value) => value === 0 || (typeof value === "string" && /^0(?:\.0{1,2})?$/.test(value));
+            const { reason_code_id: reason, auth_amount: authAmount } = response;
+            const hasAuthAmount = Object.hasOwn(response, "auth_amount");
+            const hasReason = Object.hasOwn(response, "reason_code_id");
+            const isReasonCode = Number.isSafeInteger(reason) && reason >= 0 && reason <= 9999 ||
+              typeof reason === "string" && /^(?:0|[1-9]\d{0,3})$/.test(reason);
+            if (hasReason && !isReasonCode) return;
+            const reasonCode = hasReason ? Number(reason) : null;
+            const partial = [1201, 1657, 1659].includes(reasonCode);
+            const approved = status === 101 || status === "101";
+            const declined = status === 301 || status === "301";
+            const uncertainDecline = [1005, 1530, 1531, 1603, 1627, 1629, 1654, 1801].includes(reasonCode);
+            let destination;
+            if (approved && !partial && isFixedAmount(amount) && (!hasAuthAmount || isFixedAmount(authAmount))) {
+              destination = audit;
+            } else if (declined && !partial && !uncertainDecline &&
+                       (isFixedAmount(amount) || isZero(amount)) && (!hasAuthAmount || isZero(authAmount))) {
+              destination = decline;
+            } else {
+              return;
+            }
+
+            // Continue the UI only. Confirm the actual transaction in Fortis.
+            redirected = true;
+            window.location.replace(destination);
+          });
+        })();
+      </script>
+      <iframe class="checkout-frame" id="fortis-checkout" inert title="Secure Fortis checkout for the $500 priority deposit"
+        src="https://api.fortispay.com/hostedpaymentpage?id=11f1fc92f093b908ba217892&amp;data=U2FsdGVkX18xMWYxZmM5Mg94dNPlE5tXlCoZL475BaHsWXu83HP%2FHgRDSfOKva5wuR11HHpzIE26cDgc87DJpQ%3D%3D"></iframe>
+    </section>
+    <p class="steps">After payment, complete your Practice Growth Audit and schedule a call with our team.</p>
+  </main>
+  <footer>
+    <nav aria-label="Legal">
+      <a href="/terms-conditions/">Terms &amp; Conditions</a>
+      <a href="/privacy-policy/">Privacy Policy</a>
+    </nav>
+    <p>ChiroCandy</p>
+  </footer>
+</body>
+</html>
