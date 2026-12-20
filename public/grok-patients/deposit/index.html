@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-q8xYhWw/UWPIDmyjGMbEo7lMmt4Euw1+mQoNIg2fbVk='; style-src 'sha256-asZO9b2YuSB39Fax7a2o+G7ZqVK8fd+rGLRktj14huc='; img-src 'self'; frame-src https://api.fortispay.com https://chirocandy.com/grok-patients/offer/; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AmBQc2tSmZmIDNbh2uOeCIGHgjABnk0MWoLqtVYr3Rc='; style-src 'sha256-asZO9b2YuSB39Fax7a2o+G7ZqVK8fd+rGLRktj14huc='; img-src 'self'; frame-src https://api.fortispay.com https://chirocandy.com/grok-patients/offer/ https://chirocandy.com/grok-patients/deposit/declined/; base-uri 'none'; form-action 'none'">
   <title>$500 Priority Deposit | ChiroCandy</title>
   <style>
     :root{color-scheme:dark;--navy:#04101f;--panel:#0d2744;--white:#eaf1fa;--muted:#c2d3e7;--green:#7ed957;--edge:#345271}
@@ -59,6 +59,7 @@
           }, { once: true });
           const origin = "https://api.fortispay.com";
           const audit = "https://chirocandy.com/grok-patients/offer/#audit-application";
+          const decline = "https://chirocandy.com/grok-patients/deposit/declined/";
           let redirected = false;
           window.addEventListener("message", (event) => {
             if (!isLive || redirected || event.origin !== origin) return;
@@ -75,16 +76,34 @@
                 !Object.hasOwn(response, "transaction_amount")) return;
 
             const { status_id: status, type_id: type, transaction_amount: amount } = response;
-            const approved = status === 101 || status === "101";
             const sale = type === 20 || type === "20";
+            if (!sale) return;
             const isFixedAmount = (value) => value === 500 || (typeof value === "string" && /^500(?:\.0{1,2})?$/.test(value));
-            const partial = response.reason_code_id === 1201 || response.reason_code_id === "1201";
-            const authMatches = !Object.hasOwn(response, "auth_amount") || isFixedAmount(response.auth_amount);
-            if (!approved || !sale || partial || !isFixedAmount(amount) || !authMatches) return;
+            const isZero = (value) => value === 0 || (typeof value === "string" && /^0(?:\.0{1,2})?$/.test(value));
+            const { reason_code_id: reason, auth_amount: authAmount } = response;
+            const hasAuthAmount = Object.hasOwn(response, "auth_amount");
+            const hasReason = Object.hasOwn(response, "reason_code_id");
+            const isReasonCode = Number.isSafeInteger(reason) && reason >= 0 && reason <= 9999 ||
+              typeof reason === "string" && /^(?:0|[1-9]\d{0,3})$/.test(reason);
+            if (hasReason && !isReasonCode) return;
+            const reasonCode = hasReason ? Number(reason) : null;
+            const partial = [1201, 1657, 1659].includes(reasonCode);
+            const approved = status === 101 || status === "101";
+            const declined = status === 301 || status === "301";
+            const uncertainDecline = [1005, 1530, 1531, 1603, 1627, 1629, 1654, 1801].includes(reasonCode);
+            let destination;
+            if (approved && !partial && isFixedAmount(amount) && (!hasAuthAmount || isFixedAmount(authAmount))) {
+              destination = audit;
+            } else if (declined && !partial && !uncertainDecline &&
+                       (isFixedAmount(amount) || isZero(amount)) && (!hasAuthAmount || isZero(authAmount))) {
+              destination = decline;
+            } else {
+              return;
+            }
 
             // Continue the UI only. Confirm the actual transaction in Fortis.
             redirected = true;
-            window.location.replace(audit);
+            window.location.replace(destination);
           });
         })();
       </script>
