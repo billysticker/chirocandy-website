@@ -43,8 +43,40 @@
     <section class="checkout" aria-labelledby="checkout-title">
       <h2 id="checkout-title">Secure Fortis Checkout</h2>
       <p class="privacy-note">Fortis processes your payment. ChiroCandy does not collect your card details on this page.</p>
-      <!-- FORTIS_SUPPORTED_EMBED -->
-      <a class="direct" href="https://api.fortispay.com/hostedpaymentpage?id=11f1fc92f093b908ba217892&amp;data=U2FsdGVkX18xMWYxZmM5Mg94dNPlE5tXlCoZL475BaHsWXu83HP%2FHgRDSfOKva5wuR11HHpzIE26cDgc87DJpQ%3D%3D" referrerpolicy="no-referrer">Continue on Fortis</a>
+      <script>
+        (() => {
+          const origin = "https://api.fortispay.com";
+          const audit = "https://chirocandy.com/grok-patients/offer/#audit-application";
+          let redirected = false;
+          window.addEventListener("message", (event) => {
+            if (redirected || event.origin !== origin) return;
+            const iframe = document.getElementById("fortis-checkout");
+            if (!iframe || event.source !== iframe.contentWindow) return;
+
+            let response = event.data;
+            if (typeof response === "string") {
+              if (response.length > 65000) return;
+              try { response = JSON.parse(response); } catch { return; }
+            }
+            if (!response || typeof response !== "object" || Array.isArray(response)) return;
+            if (!Object.hasOwn(response, "status_id") || !Object.hasOwn(response, "type_id") ||
+                !Object.hasOwn(response, "transaction_amount")) return;
+
+            const { status_id: status, type_id: type, transaction_amount: amount } = response;
+            const approved = status === 101 || status === "101";
+            const sale = type === 20 || type === "20";
+            const fixedAmount = amount === 500 || (typeof amount === "string" && /^500(?:\.0{1,2})?$/.test(amount));
+            if (!approved || !sale || !fixedAmount) return;
+
+            // Continue the UI only. Confirm the actual transaction in Fortis.
+            redirected = true;
+            window.location.replace(audit);
+          });
+        })();
+      </script>
+      <iframe class="checkout-frame" id="fortis-checkout" title="Secure Fortis checkout for the $500 priority deposit"
+        src="https://api.fortispay.com/hostedpaymentpage?id=11f1fc92f093b908ba217892&amp;data=U2FsdGVkX18xMWYxZmM5Mg94dNPlE5tXlCoZL475BaHsWXu83HP%2FHgRDSfOKva5wuR11HHpzIE26cDgc87DJpQ%3D%3D"></iframe>
+      <a class="direct" href="https://api.fortispay.com/hostedpaymentpage?id=11f1fc92f093b908ba217892&amp;data=U2FsdGVkX18xMWYxZmM5Mg94dNPlE5tXlCoZL475BaHsWXu83HP%2FHgRDSfOKva5wuR11HHpzIE26cDgc87DJpQ%3D%3D" referrerpolicy="no-referrer">Open checkout directly on Fortis</a>
     </section>
     <p class="steps">After payment, complete your Practice Growth Audit and schedule a call with our team.</p>
   </main>
