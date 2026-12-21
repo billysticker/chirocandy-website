@@ -41,6 +41,10 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
 .audit-link{color:var(--muted);text-underline-offset:3px}
 .audit-link:hover{color:var(--text)}
 @media(max-width:620px){.invitation .button{width:100%}}
+@media(max-width:1024px), (max-width:1366px) and (hover:none) and (pointer:coarse){
+  .top{display:none}
+  .watch-head{margin-top:1.2rem}
+}
 </style>
 
 <link rel="icon" type="image/png" href="https://chirocandy.com/images/unstoppable-grokbot.png">
