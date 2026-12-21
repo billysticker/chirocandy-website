@@ -34,11 +34,17 @@ footer{padding:1.4rem 0;margin-top:2rem;border-top:1px solid var(--hair);color:v
 body{position:relative;isolation:isolate;overflow-x:clip}
 body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px);left:clamp(-175px,-13vw,-70px);width:clamp(245px,49vw,650px);aspect-ratio:1;opacity:.065;background:url("https://chirocandy.com/images/grow-booked/watermark.webp") center/contain no-repeat;pointer-events:none}
 
-.audit-application{margin-top:1.2rem;padding:clamp(1rem,4vw,1.8rem);scroll-margin-top:1rem}
-.audit-application h2{margin-bottom:.9rem}
-.audit-embed,.audit-typeform{width:100%;min-width:0;min-height:470px}
-.audit-typeform{height:min(680px,82vh)}
-.audit-fallback{margin-bottom:0}
+.training-summary{max-width:72ch;margin:1.2rem 0 0;color:var(--text)}
+.invitation{margin-top:1rem;padding:clamp(1rem,4vw,1.8rem);background:var(--overlay),var(--panel);border-color:#7ed9573b}
+.invitation .button{max-width:100%}
+.invitation-limit{margin:.8rem 0 .4rem}
+.audit-link{color:var(--muted);text-underline-offset:3px}
+.audit-link:hover{color:var(--text)}
+@media(max-width:620px){.invitation .button{width:100%}}
+@media(max-width:1024px), (max-width:1366px) and (hover:none) and (pointer:coarse){
+  .top{display:none}
+  .watch-head{margin-top:1.2rem}
+}
 </style>
 
 <link rel="icon" type="image/png" href="https://chirocandy.com/images/unstoppable-grokbot.png">
@@ -67,17 +73,26 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   <div class="player" id="training-player" aria-label="Training video">
     <iframe src="https://fast.wistia.net/embed/iframe/mk8wohjfco?autoPlay=false&amp;doNotTrack=true" title="Get New Patients With Grok Bot" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
-  <section class="panel audit-application" id="practice-growth-audit" aria-labelledby="audit-application-title">
-    <h2 id="audit-application-title">Apply for a Practice Growth Audit</h2>
-    <p class="small">On the call, we’ll compare your marketing with other practices in your area.</p>
-    <div class="audit-embed">
-      <div class="audit-typeform" data-tf-widget="LXXcIiuI" data-tf-inline-on-mobile aria-label="Practice Growth Audit application"></div>
-    </div>
-    <p class="audit-fallback small">Trouble loading the application? <a href="https://form.typeform.com/to/LXXcIiuI" data-audit-cta target="_blank" rel="noopener noreferrer">Open the form in a new tab.</a></p>
+  <p class="training-summary">You're generating leads, but those leads aren't turning into patients. This training shows how to fix that, and how to use Grok Bot to become the best-known practice in your market.</p>
+  <section class="panel learn" aria-labelledby="learn-title">
+    <h2 id="learn-title">What you'll learn</h2>
+    <ul>
+      <li>Why your leads aren't turning into patients</li>
+      <li>What happens after a lead opts in</li>
+      <li>The trust thank-you page</li>
+      <li>Trusted, Known, Found</li>
+      <li>Best-known practice, with Grok Bot</li>
+      <li>Found on Google and in AI</li>
+    </ul>
   </section>
+  <div class="panel invitation">
+    <a class="button" id="training-invitation" href="https://docs.google.com/document/d/1nLUBw67cFRgmz5ofCshNC-kH3cmEmPHl-5UVDwPWXy4/preview">See the invitation to the 12-Week Patient Acquisition Program</a>
+    <p class="small invitation-limit">For this offer, we're only accepting 12 offices, based on our onboarding capacity.</p>
+    <a class="audit-link" href="https://form.typeform.com/to/LXXcIiuI">Apply for a Practice Growth Audit</a>
+  </div>
 
 </main>
-<div class="sticky" id="sticky-cta" data-observe="practice-growth-audit" hidden><a class="button" data-audit-cta href="#practice-growth-audit">Apply for an Audit</a></div>
+<div class="sticky" id="sticky-cta" data-observe="training-invitation" hidden><a class="button" href="https://docs.google.com/document/d/1nLUBw67cFRgmz5ofCshNC-kH3cmEmPHl-5UVDwPWXy4/preview">See the Invitation</a></div>
 
 <footer>
   <div class="footer-row shell"><span>© ChiroCandy</span><a href="https://chirocandy.com/privacy-policy/">Privacy</a><a href="https://chirocandy.com/terms-conditions/">Terms</a></div>
@@ -97,6 +112,59 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   media.addEventListener('change',update);
 })();
 </script>
-<script async src="https://embed.typeform.com/next/embed.js"></script>
+<script>
+(() => {
+  const PIXEL_ID = '1677430622530607';
+  const ATTRIBUTION_PARAMS = [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_term',
+    'utm_content',
+    'fbclid',
+    'gclid',
+  ];
+  const gpc = navigator.globalPrivacyControl === true;
+
+  if (!gpc && !window.fbq) {
+    const fbq = (window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    });
+    window._fbq ||= fbq;
+    Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] });
+
+    const pixel = document.createElement('script');
+    pixel.async = true;
+    pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(pixel);
+    fbq('init', PIXEL_ID);
+    fbq('trackSingle', PIXEL_ID, 'PageView');
+  }
+
+  const buildAttributionQuery = () => {
+    const current = new URLSearchParams(location.search);
+    const next = new URLSearchParams();
+    for (const key of ATTRIBUTION_PARAMS) {
+      const value = current.get(key);
+      if (value && value.length <= 200 && !/[@<>]/.test(value)) next.set(key, value);
+    }
+    return next.toString();
+  };
+
+  const fallbackQuery = buildAttributionQuery();
+  if (fallbackQuery && typeof document.querySelectorAll === 'function') {
+    document.querySelectorAll('a.audit-link').forEach((link) => {
+      try {
+        const url = new URL(link.getAttribute('href'));
+        new URLSearchParams(fallbackQuery).forEach((value, key) => {
+          if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+        });
+        link.setAttribute('href', url.toString());
+      } catch {}
+    });
+  }
+})();
+</script>
 </body>
 </html>
