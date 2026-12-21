@@ -112,5 +112,59 @@ body::before{content:"";position:absolute;z-index:-1;top:clamp(105px,15vw,185px)
   media.addEventListener('change',update);
 })();
 </script>
+<script>
+(() => {
+  const PIXEL_ID = '1677430622530607';
+  const ATTRIBUTION_PARAMS = [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_term',
+    'utm_content',
+    'fbclid',
+    'gclid',
+  ];
+  const gpc = navigator.globalPrivacyControl === true;
+
+  if (!gpc && !window.fbq) {
+    const fbq = (window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    });
+    window._fbq ||= fbq;
+    Object.assign(fbq, { push: fbq, loaded: true, version: '2.0', queue: [] });
+
+    const pixel = document.createElement('script');
+    pixel.async = true;
+    pixel.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(pixel);
+    fbq('init', PIXEL_ID);
+    fbq('trackSingle', PIXEL_ID, 'PageView');
+  }
+
+  const buildAttributionQuery = () => {
+    const current = new URLSearchParams(location.search);
+    const next = new URLSearchParams();
+    for (const key of ATTRIBUTION_PARAMS) {
+      const value = current.get(key);
+      if (value && value.length <= 200 && !/[@<>]/.test(value)) next.set(key, value);
+    }
+    return next.toString();
+  };
+
+  const fallbackQuery = buildAttributionQuery();
+  if (fallbackQuery && typeof document.querySelectorAll === 'function') {
+    document.querySelectorAll('a.audit-link').forEach((link) => {
+      try {
+        const url = new URL(link.getAttribute('href'));
+        new URLSearchParams(fallbackQuery).forEach((value, key) => {
+          if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+        });
+        link.setAttribute('href', url.toString());
+      } catch {}
+    });
+  }
+})();
+</script>
 </body>
 </html>
