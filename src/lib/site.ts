@@ -5,7 +5,7 @@ export const SITE = {
   title: 'ChiroCandy',
   url: 'https://chirocandy.com',
   description:
-    'ChiroCandy is the growth system for chiropractic and healthcare practices. Ads, SEO, websites, CTV, reactivation, and AI for campaign audits, market research, and 24/7 follow-up, founder-led since 2015.',
+    'ChiroCandy is a founder-led marketing company for chiropractic and healthcare practices. Services include advertising, SEO, websites, AI visibility and inquiry follow-up.',
   phone: '+1-800-662-1745',
   phoneDisplay: '1-800-662-1745',
   scheduleUrl: '/schedule/',
@@ -137,22 +137,22 @@ export const HOME_FAQS = [
   {
     question: 'Who does ChiroCandy work with?',
     answer:
-      'ChiroCandy works with chiropractic and healthcare practices that need a predictable patient-acquisition system. The company was built inside chiropractic in 2015 and now serves both chiropractic offices and healthcare practices that want one accountable growth engine instead of disconnected vendors.',
+      'ChiroCandy works with chiropractic and healthcare practices evaluating marketing services and lead follow-up. Use the services guide to compare what each engagement can cover.',
   },
   {
     question: 'How does ChiroCandy help a practice get found by AI search?',
     answer:
-      'ChiroCandy builds websites, local SEO, and answer-first content so patients can find a practice in Google, Maps, and AI answers. The system pairs that visibility with ads and 24/7 AI follow-up so new inquiries get booked.',
+      'ChiroCandy offers websites, local SEO and AI visibility work. Ask which pages, facts and reports the proposal covers. Search rankings and AI recommendations depend on the platform.',
   },
   {
     question: 'How does ChiroCandy use AI?',
     answer:
-      'AI CA answers new-patient inquiries in seconds, by chat or voice. The same stack audits campaigns, researches target markets, and maps competitors so strategy is not a guess. Speed to lead is the part you can demo. The rest is how the team decides what to run.',
+      'AI CA supports chat and SMS follow-up. Voice AI is a separate phone service. Confirm your channels, appointment workflow, staff handoff and data rules in the proposed scope.',
   },
   {
     question: 'What happens on a ChiroCandy strategy call?',
     answer:
-      'A strategy call is a 45-minute diagnosis of your marketing health. ChiroCandy uses AI to audit what is live, research your market, and map competitors, then outlines a plan to build trust, become known, and get found. There is no canned pitch.',
+      'Bring the outcomes you want, your current channels and who handles new inquiries. The call helps identify what to check and which next step fits.',
   },
   {
     question: 'How do I contact ChiroCandy?',
