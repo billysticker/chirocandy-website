@@ -1,29 +1,19 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/lib/site';
-import { buildGraph, breadcrumbSchema, howToSchema, webPageSchema } from '@/lib/schema';
+import { buildGraph, breadcrumbSchema, webPageSchema } from '@/lib/schema';
 
-const title = 'Book a Strategy Call | ChiroCandy';
+const title = 'Book a Marketing & AI Discovery Call | ChiroCandy';
 const description =
-  'Book a strategy call with ChiroCandy. Forty-five minutes, a clear diagnosis of your marketing health, and a plan for your market.';
+  'Book a ChiroCandy Marketing & AI Discovery Call to discuss your practice, current marketing, staff capacity and the next step.';
 const url = `${SITE.url}/schedule/`;
 const widgetSrc = 'https://api.leadconnectorhq.com/widget/booking/SkKWlvkZrPeFJguQHylX';
 const schema = buildGraph(
-  webPageSchema({ url, name: title, description, dateModified: '2026-08-25' }),
+  webPageSchema({ url, name: title, description, dateModified: '2026-12-28' }),
   breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
-    { name: 'Book a Strategy Call', url },
-  ]),
-  howToSchema({
-    name: 'How a ChiroCandy strategy call works',
-    description:
-      'Forty-five minutes. No pressure, no canned pitch. You leave with a clear read on your marketing health and a plan built for your market.',
-    steps: [
-      { name: 'We audit what is live now', text: 'Ads, search visibility, site, reviews, follow-up.' },
-      { name: 'We name the gap', text: 'Where new patients are leaking out of the funnel.' },
-      { name: 'You leave with a plan', text: 'Yours to keep, whether or not we work together.' },
-    ],
-  })
+    { name: 'Book a Marketing & AI Discovery Call', url },
+  ])
 );
 ---
 
@@ -38,38 +28,33 @@ const schema = buildGraph(
             <span class="sched-dot"></span>
             Free strategy call
           </span>
-          <h1>One call. A real diagnosis of your <span class="shimmer">growth</span>.</h1>
+          <h1>Book a Marketing &amp; AI <span class="shimmer">Discovery Call</span></h1>
           <p class="lede">
-            Pick a time that works. We will look at how your practice is found, known, and trusted in your market, then map what to fix first.
+            Bring one growth goal and the workflow your practice wants to improve. We’ll discuss your current marketing, available appointment capacity and which next step fits.
           </p>
           <ol class="steps">
             <li>
               <span class="sn">01</span>
-              <div>
-                <b>We audit what is live now</b>
-                <span>Ads, search visibility, site, reviews, follow-up.</span>
-              </div>
+              <div><b>Tell us what your practice needs</b><span>Include your practice website, location and the main issue you want to address.</span></div>
             </li>
             <li>
               <span class="sn">02</span>
-              <div>
-                <b>We name the gap</b>
-                <span>Where new patients are leaking out of the funnel.</span>
-              </div>
+              <div><b>Review your current setup</b><span>Discuss the relevant channels, who responds to inquiries and where the process slows down.</span></div>
             </li>
             <li>
               <span class="sn">03</span>
-              <div>
-                <b>You leave with a plan</b>
-                <span>Yours to keep, whether or not we work together.</span>
-              </div>
+              <div><b>Agree on a next step</b><span>Identify what to check, who needs to be involved and what to include if a proposal is appropriate.</span></div>
             </li>
           </ol>
-          <div class="pills">
-            <span><b>2,000+</b> offices served</span>
-            <span><b>11 years</b> healthcare only</span>
-            <span><b>$450M+</b> client revenue</span>
-          </div>
+          <h2>TL;DR</h2>
+          <p>Use the call to clarify fit, priorities and the next decision. Bring practice-level information and leave patient records out of the booking form.</p>
+          <h2>Discovery call questions</h2>
+          <dl>
+            <dt>Who should join the call?</dt>
+            <dd>Invite the person who makes marketing decisions. Bring an office manager or staff lead if they own the workflow you want to discuss.</dd>
+            <dt>Do we need to prepare a report?</dt>
+            <dd>Start with the channels you use, available appointment capacity and any aggregate numbers you already track. Tell us where the data is incomplete.</dd>
+          </dl>
           <p class="fine">
             No pitch deck, no pressure. Prefer the phone? Call
             <a href={`tel:${SITE.phone}`}>{SITE.phoneDisplay}</a>.
@@ -85,7 +70,7 @@ const schema = buildGraph(
               <iframe
                 src={widgetSrc}
                 id="SkKWlvkZrPeFJguQHylX_booking"
-                title="Book a strategy call with ChiroCandy"
+                title="Book a Marketing &amp; AI Discovery Call with ChiroCandy"
                 scrolling="no"
                 style="display:block;width:100%;min-height:760px;border:none;background:transparent"
               ></iframe>
