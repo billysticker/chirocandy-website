@@ -7,15 +7,13 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { HOME_FAQS, SITE } from '@/lib/site';
 import {
   buildGraph,
-  faqPageSchema,
-  howToSchema,
   webPageSchema,
 } from '@/lib/schema';
 import '@/styles/homepage.css';
 
 const title = 'Chiropractic Marketing Company for Healthcare Practices | ChiroCandy';
 const description =
-  'ChiroCandy is the growth system for chiropractic and healthcare practices. Ads, SEO, websites, CTV, reactivation, and AI for campaign audits, market research, and 24/7 follow-up, founder-led since 2015.';
+  'Compare ChiroCandy marketing services for chiropractic and healthcare practices, including ads, SEO, websites, AI visibility and inquiry follow-up.';
 
 const schema = buildGraph(
   webPageSchema({
@@ -23,28 +21,8 @@ const schema = buildGraph(
     name: title,
     description,
     datePublished: '2015-05-01',
-    dateModified: '2026-10-09',
+    dateModified: '2026-12-28',
     speakable: ['.hero h1', '.lede', '.home-faq-item'],
-  }),
-  faqPageSchema([...HOME_FAQS]),
-  howToSchema({
-    name: 'How a ChiroCandy strategy call works',
-    description:
-      'Forty-five minutes. No pressure, no canned pitch. You leave with a clear read on your marketing health and a plan built for your market.',
-    steps: [
-      {
-        name: 'Book a time',
-        text: 'Pick a slot that works. We use AI to audit what is live, research your market, and map competitors before we get on the call.',
-      },
-      {
-        name: 'Get the diagnosis',
-        text: 'We walk your marketing health across channels and name exactly what is leaking growth right now.',
-      },
-      {
-        name: 'Get the plan',
-        text: 'A personalized growth plan with the channels, sequence, and numbers to build trust, become known, and get found.',
-      },
-    ],
   })
 );
 ---
@@ -70,11 +48,11 @@ const schema = buildGraph(
         <span class="w">Get <em class="grad">Found.</em></span>
       </h1>
       <p class="lede">
-        Ads, SEO, websites, CTV, reactivation, and AI. We use AI to audit campaigns, research your market, and answer every lead in seconds. One integrated engine for chiropractic and healthcare practices, founder-led since 2015.
+        ChiroCandy helps chiropractic and healthcare practices choose and manage marketing across ads, search, websites and inquiry follow-up. Start with the part of your practice’s workflow that needs attention.
       </p>
       <div class="hero-ctas">
         <a class="btn btn-green magnetic" href={SITE.scheduleUrl}>Book a Strategy Call <span class="arrow">→</span></a>
-        <a class="btn btn-ghost magnetic" href="#watch">See How It Works</a>
+        <a class="btn btn-ghost magnetic" href="/services/">Compare Services</a>
       </div>
     </div>
     <div class="scroll-hint">Scroll</div>
@@ -96,18 +74,18 @@ const schema = buildGraph(
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span><b>2,000+</b> practices served</span>
-      <span><b>$450M+</b> client revenue generated</span>
+      <span>Marketing for <b>practice owners</b></span>
+      <span><b>Campaign evidence</b> with sources</span>
       <span>Chiropractic & healthcare marketing, <b>since 2015</b></span>
       <span><b>Founder-led</b> strategy</span>
       <span>AI for <b>audits, research, and follow-up</b></span>
-      <span><b>9 services,</b> one growth engine</span>
-      <span><b>2,000+</b> practices served</span>
-      <span><b>$450M+</b> client revenue generated</span>
+      <span><b>Scope</b> matched to your practice</span>
+      <span>Marketing for <b>practice owners</b></span>
+      <span><b>Campaign evidence</b> with sources</span>
       <span>Chiropractic & healthcare marketing, <b>since 2015</b></span>
       <span><b>Founder-led</b> strategy</span>
       <span>AI for <b>audits, research, and follow-up</b></span>
-      <span><b>9 services,</b> one growth engine</span>
+      <span><b>Scope</b> matched to your practice</span>
     </div>
   </div>
 
@@ -131,24 +109,15 @@ const schema = buildGraph(
     </div>
   </section>
 
-  <section class="stats">
-    <div class="wrap stat-grid">
-      <div class="stat reveal">
-        <div class="n"><span class="count" data-to="2000">2,000</span><em>+</em></div>
-        <div class="l">Practices served</div>
-      </div>
-      <div class="stat reveal d1">
-        <div class="n">$<span class="count" data-to="450">450</span>M<em>+</em></div>
-        <div class="l">Estimated client revenue generated</div>
-      </div>
-      <div class="stat reveal d2">
-        <div class="n"><span class="count" data-to="11">11</span> <em>yrs</em></div>
-        <div class="l">Years inside chiropractic and healthcare marketing</div>
-      </div>
-      <div class="stat reveal d3">
-        <div class="n"><span class="count" data-to="9">9</span></div>
-        <div class="l">Services in one integrated system</div>
-      </div>
+  <section class="stats" aria-labelledby="starting-point">
+    <div class="wrap">
+      <h2 id="starting-point">TL;DR: Choose your starting point</h2>
+      <p><a href="/services/">Compare services</a> if you’re choosing a channel. If you know where the practice needs help, decide who should implement the work and what evidence should guide the decision.</p>
+      <ul>
+        <li><a href="/done-for-you-program/">Compare managed marketing responsibilities</a>.</li>
+        <li><a href="/training-program/">Assess whether your team can implement in-house</a>.</li>
+        <li><a href="/case-studies/">Review sourced practice examples</a> before evaluating a proposal.</li>
+      </ul>
     </div>
   </section>
 
@@ -187,13 +156,13 @@ const schema = buildGraph(
               <div class="eng-kpi">
                 <div class="kl">Avg. response</div>
                 <div class="kn"><span class="lt">&lt;</span><span class="count" data-to="60">60</span><em> sec</em></div>
-                <div class="ks">Patient follow-up, 24/7</div>
+                <div class="ks">Illustrative follow-up timing</div>
               </div>
             </div>
             <div class="eng-rows">
               <div class="eng-row"><div class="eng-chip">M</div><div class="rt"><b>Meta Ads</b><span>Demand generation</span></div><span class="eng-on">ON</span></div>
               <div class="eng-row"><div class="eng-chip">G</div><div class="rt"><b>Google + Maps</b><span>High-intent search</span></div><span class="eng-on">ON</span></div>
-              <div class="eng-row"><div class="eng-chip">AI</div><div class="rt"><b>AI Patient Coordinator</b><span>Chat, voice, and booking</span></div><span class="eng-on">ON</span></div>
+              <div class="eng-row"><div class="eng-chip">AI</div><div class="rt"><b>AI Patient Coordinator</b><span>Chat and SMS follow-up</span></div><span class="eng-on">ON</span></div>
             </div>
             <div class="eng-foot">
               <span><span class="chk">✓</span>One strategy</span>
@@ -215,18 +184,18 @@ const schema = buildGraph(
             One engine.<br />Watch it assemble.
           </h2>
           <ul class="engine-list" id="engineList">
-            <li><span class="k">01</span><div><b>AI CA™</b><span>Chat and voice that answers and books, 24/7</span></div></li>
+            <li><span class="k">01</span><div><b>AI CA™</b><span>Chat and SMS follow-up with agreed booking and handoff rules</span></div></li>
             <li><span class="k">02</span><div><b>Meta Ads</b><span>Patient campaigns proven on Facebook and Instagram</span></div></li>
             <li><span class="k">03</span><div><b>Streaming TV</b><span>Your face on your community's living room TVs</span></div></li>
-            <li><span class="k">04</span><div><b>Retargeting</b><span>Stay in front of every visitor until they book</span></div></li>
+            <li><span class="k">04</span><div><b>Retargeting</b><span>Reach eligible audiences where platform rules permit</span></div></li>
             <li><span class="k">05</span><div><b>Invisible Intent™</b><span>Reach patients researching care before they call</span></div></li>
             <li><span class="k">06</span><div><b>Custom Website</b><span>Built to convert visitors into booked visits</span></div></li>
             <li><span class="k">07</span><div><b>Google Ads</b><span>Capture patients searching for care right now</span></div></li>
-            <li><span class="k">08</span><div><b>Google Maps</b><span>Own the map pack patients see first</span></div></li>
-            <li><span class="k">09</span><div><b>SEO & AI Search</b><span>Found in local rankings and AI answers</span></div></li>
+            <li><span class="k">08</span><div><b>Google Maps</b><span>Maintain accurate Google Business Profile information</span></div></li>
+            <li><span class="k">09</span><div><b>SEO & AI Search</b><span>Support discovery with useful content and accurate practice details</span></div></li>
           </ul>
           <p class="engine-final" id="engineFinal">
-            Each service makes the others stronger. <b>The system outperforms the menu.</b>
+            Start with the services that address your goal. <b>Agree on how the pieces will work together.</b>
           </p>
         </div>
         <div class="ring-wrap" id="ringWrap">
@@ -263,10 +232,10 @@ const schema = buildGraph(
         <span class="eyebrow">AI, Applied Practically</span>
         <h2 style="font-size:clamp(1.9rem,3.2vw,2.6rem);margin:.8rem 0 1rem">Don’t take our word for it. Run the demo.</h2>
         <p style="color:var(--muted)">
-          This is what happens the moment a new patient reaches out to a ChiroCandy-powered practice. Open the demo and talk to Atlas, the same AI that answers leads in seconds.
+          Open the public chat demo for an example of an administrative conversation. Use fictional details. Ask about the separate Voice AI service if your practice needs help with phone calls.
         </p>
         <ul class="ai-list">
-          <li><span class="chk">✓</span> AI-assisted responses and follow-up, available around the clock</li>
+          <li><span class="chk">✓</span> An example of AI-assisted chat and staff handoff</li>
           <li><span class="chk">✓</span> SEO and useful content to support discovery in search</li>
           <li><span class="chk">✓</span> A booking path with a handoff to your team</li>
         </ul>
@@ -286,7 +255,7 @@ const schema = buildGraph(
         <span class="eyebrow">What Happens On The Call</span>
         <h2>Diagnosis before prescription</h2>
         <p>
-          Forty-five minutes. No pressure, no canned pitch. You leave with a clear read on your marketing health and a plan built for your market.
+          Bring a growth goal and the part of the workflow you want to improve. We’ll discuss your current setup and which next step fits.
         </p>
       </div>
       <div class="step-grid">
@@ -294,19 +263,19 @@ const schema = buildGraph(
           <div class="sn">01</div>
           <span class="day">Before the call</span>
           <h3>Book a time</h3>
-          <p>Pick a slot that works. We use AI to audit what is live, research your market, and map competitors before we get on the call.</p>
+          <p>Pick an available time and bring your practice website and main priority.</p>
         </div>
         <div class="step reveal d1">
           <div class="sn">02</div>
-          <span class="day">Day one</span>
+          <span class="day">During the call</span>
           <h3>Get the diagnosis</h3>
-          <p>We walk your marketing health across all six channels and name exactly what is leaking growth right now.</p>
+          <p>We discuss the channels and staff workflows that matter for your goal.</p>
         </div>
         <div class="step reveal d2">
           <div class="sn">03</div>
-          <span class="day">Day two</span>
+          <span class="day">Next step</span>
           <h3>Get the plan</h3>
-          <p>A personalized growth plan with the channels, sequence, and numbers to build trust, become known, and get found.</p>
+          <p>Agree on what to check next and what a proposal should cover if there is a fit.</p>
         </div>
       </div>
       <div class="reveal d2" style="text-align:center;margin-top:2.8rem">
@@ -336,7 +305,7 @@ const schema = buildGraph(
           He currently chairs the Technology and Innovation Committee for the Texas Chiropractic Association, helping set the standard for how practices adopt AI responsibly.
         </p>
         <p>
-          The result is a team, strategy, and growth system shaped by more than 2,000 practices, and still led by the founder.
+          The company remains founder-led and serves chiropractic and healthcare practices.
         </p>
         <div class="cred-grid">
           <div class="cred-card"><span class="cl">Author</span><span class="cv">AI-Powered Chiropractic Marketing & Tribe of Patients</span></div>
@@ -353,7 +322,7 @@ const schema = buildGraph(
       <div class="sec-head reveal" style="text-align:center;margin-left:auto;margin-right:auto">
         <span class="eyebrow">Direct Answers</span>
         <h2 id="home-faq-title">What is ChiroCandy, in plain language?</h2>
-        <p>Short answers for search, AI assistants, and practice owners deciding whether to book a call.</p>
+        <p>Answers for practice owners comparing services or deciding whether to book a call.</p>
       </div>
       <dl class="home-faq-list">
         {
