@@ -264,40 +264,41 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: 'advanced-care-chiropractic-jason-white',
+    dateModified: '2026-12-28',
     practice: 'Advanced Care Chiropractic',
     doctor: 'Dr. Jason White, DC',
     city: 'Holly and Fenton, MI',
     practiceType:
       'Multi-doctor family practice (three chiropractors) with two locations in Holly and Fenton, Michigan',
     channels: 'Meta, AI CA follow-up, reactivation',
-    headlineStat: '381 leads',
-    headlineLabel: '$12.90 blended CPL on under $5,000, 9 months',
+    headlineStat: '314 form leads',
+    headlineLabel: '$12.59 per form lead in the featured Meta campaign',
     summary:
-      'Advanced Care Chiropractic produced 381 Meta leads from December 3, 2025 to August 30, 2026 at $12.90 blended cost per lead on $4,914 spend. The main campaign was a $47 new-patient special on a deliberately small budget. These are ad-platform leads, not booked-patient counts from the EHR.',
+      'The pictured Meta Ads Manager row for Advanced Care Chiropractic’s $47 new-patient special shows 314 form leads at $12.59 per lead for the reported December 3, 2025 to August 30, 2026 window. These are platform results. The report does not establish unique inquiries, booked appointments or attended visits.',
     metaDescription:
-      'Advanced Care Chiropractic (Holly and Fenton, MI): 381 Meta leads at $12.90 CPL on under $5,000, Dec 2025–Aug 2026.',
+      'See the Meta report for Advanced Care Chiropractic’s featured campaign: 314 form leads at $12.59 per lead, with limits on what the ad data shows.',
     sourceLabel: 'Meta Ads Manager, December 3, 2025–August 30, 2026',
     evidenceImage: '/images/case-studies/advanced-care-chiropractic-meta-ads.png',
     evidenceWidth: 1421,
     evidenceHeight: 144,
     evidenceAlt:
-      'Meta Ads Manager screenshot for Advanced Care Chiropractic covering December 3, 2025 to August 30, 2026. The $47 New Patient Special campaign shows 314 form leads at $12.59 cost per lead. A Video Views-LF campaign shows 68 form leads at $14.26.',
+      'Meta Ads Manager screenshot for Advanced Care Chiropractic. The $47 New Patient Special campaign shows 314 form leads at $12.59 cost per lead. A Video Views-LF campaign shows 68 form leads at $14.26.',
     evidenceCaption:
-      'Meta Ads Manager, Advanced Care Chiropractic, December 3, 2025–August 30, 2026. The $47 New Patient Special row shows 314 form leads at $12.59. Totals are ad-platform leads, not EHR-confirmed booked patients.',
+      'Meta Ads Manager, Advanced Care Chiropractic. The featured row shows 314 form leads at $12.59. The second row shows a separate campaign. The date selector and account totals are outside the image crop. Neither row establishes booked or attended visits.',
     quotes: [],
     challenge:
-      'The account ran on a small budget across two locations. Cost per lead entering the measured window was $11.20. The office needed leads worked in minutes, not hours, and the front desk needed to know what was coming in.',
+      'The practice served two locations and needed a way for staff to see and respond to inquiries from its campaigns.',
     whatWeDid:
-      'We ran the $47 new-patient special on a deliberately small budget — 313 leads at $12.61 from that campaign. We built AI CA follow-up that captures insurance type at booking so the front desk knows what is coming, and turned on hot-lead pings with notification routing so leads get worked in minutes.',
+      'ChiroCandy ran the featured $47 new-patient special and supported follow-up using AI CA and staff notifications. The ad report measures the campaign; it does not isolate the contribution of follow-up.',
     whatOfficeDid:
-      'Amanda works the CRM pipeline daily and flags anything off, which is why the automations stay clean. The team uploads new doctor videos on their own initiative, including a three-doctor piece.',
+      'Practice staff worked the inquiry pipeline and supported the campaign with office content.',
     result:
-      'From December 3, 2025 to August 30, 2026, Meta reported 381 leads on $4,914 spend at $12.90 blended CPL. Across six measured cycles, cost per lead stayed at or below $16.46, with a best cycle at $9.09. A later two-week window (August 2–15) showed 20 leads at $13.99 on $279.82. That is Ads Manager lead volume, not confirmed visits.',
+      'The featured campaign row shows 314 form leads at $12.59 per lead on $3,952.86 of reported ad spend. That spend figure is specific to the row. The screenshot supplies no account-wide totals or attendance data.',
     faqs: [
       {
         question: 'What Meta results did Advanced Care Chiropractic see?',
         answer:
-          'From December 3, 2025 to August 30, 2026, Meta reported 381 leads at $12.90 blended cost per lead on $4,914 spend. The main campaign was a $47 new-patient special.',
+          'For the reported December 3, 2025 to August 30, 2026 window, the visible row for the $47 new-patient special shows 314 Meta form leads at $12.59 per lead.',
       },
       {
         question: 'Where is Advanced Care Chiropractic?',
@@ -305,9 +306,9 @@ export const CASE_STUDIES: CaseStudy[] = [
           'Advanced Care Chiropractic is a three-doctor family practice with locations in Holly and Fenton, Michigan, led by Dr. Jason White.',
       },
       {
-        question: 'Are those 381 leads the same as new patients?',
+        question: 'What does a Meta form lead show?',
         answer:
-          'No. 381 is the Meta lead count for that 9-month window. Booked visits and EHR data are not published here.',
+          'A Meta form lead is a result counted by the ad platform. The pictured report does not establish bookings, attendance or new patients.',
       },
     ],
   },
