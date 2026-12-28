@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/PageHero.astro';
 import BuyerResources from '@/components/BuyerResources.astro';
-import { buildGraph, breadcrumbSchema, faqPageSchema, webPageSchema } from '@/lib/schema';
+import { buildGraph, breadcrumbSchema, webPageSchema } from '@/lib/schema';
 import { SITE } from '@/lib/site';
 import faqs from '@/data/faqs.json';
 
@@ -12,12 +12,11 @@ const description =
 
 const url = `${SITE.url}/faqs/`;
 const schema = buildGraph(
-  webPageSchema({ url, name: title, description }),
+  webPageSchema({ url, name: title, description, dateModified: '2026-12-28' }),
   breadcrumbSchema([
     { name: 'Home', url: `${SITE.url}/` },
     { name: 'FAQs', url },
-  ]),
-  faqPageSchema(faqs)
+  ])
 );
 const categories = ['Working together', 'Costs and commitments', 'Measurement and results', 'Privacy and responsibility'];
 const categoryId = (category: string) => category.toLowerCase().replace(/ /g, '-');
@@ -31,6 +30,8 @@ const categoryId = (category: string) => category.toLowerCase().replace(/ /g, '-
 
   <section class="section">
     <div class="container">
+      <h2>TL;DR</h2>
+      <p>Start with the work and responsibilities your practice needs. Compare the written scope, fees and evidence before choosing a service or program.</p>
       <nav class="faq-topics" aria-label="FAQ topics">{categories.map(category => <a href={`#${categoryId(category)}`}>{category}</a>)}</nav>
       {categories.map(category => (
         <section class="faq-group" id={categoryId(category)} aria-labelledby={`heading-${categoryId(category)}`}>
@@ -40,7 +41,8 @@ const categoryId = (category: string) => category.toLowerCase().replace(/ /g, '-
           ))}</dl>
         </section>
       ))}
-      <p><a href="/pricing/">Explore marketing costs</a> · <a href="/marketing-calculator/">Run a planning scenario</a> · <a href="/privacy-policy/">Read the privacy policy</a></p>
+      <p><a href="/services/">Compare services</a> · <a href="/training-program/">Evaluate in-house training</a> · <a href="/pricing/">Explore marketing costs</a> · <a href="/marketing-calculator/">Run a planning scenario</a> · <a href="/privacy-policy/">Read the privacy policy</a></p>
+      <p><a href="/schedule/">Discuss your questions on a discovery call</a></p>
     </div>
   </section>
   <BuyerResources />
