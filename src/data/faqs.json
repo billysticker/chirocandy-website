@@ -1,7 +1,7 @@
 [
   {
     "question": "What is a chiropractic marketing agency?",
-    "answer": "A chiropractic marketing agency is a specialized digital marketing firm that focuses exclusively on helping chiropractors attract, convert, and retain patients. Unlike generalist agencies, a chiropractic marketing agency understands practice economics, patient lifetime value, condition-specific search intent, compliance requirements, and front-desk conversion workflows. ChiroCandy has served more than 2,000 chiropractic offices since 2015.",
+    "answer": "A chiropractic marketing agency helps practices plan and run marketing. Depending on the agreement, the work may include advertising, search, website design or inquiry follow-up. Compare the proposed scope with the work your staff will own.",
     "category": "Working together"
   },
   {
@@ -11,12 +11,12 @@
   },
   {
     "question": "How is ChiroCandy different from a Facebook-ads-only agency?",
-    "answer": "ChiroCandy is a comprehensive practice growth system, not a single-channel vendor. While we manage high-performing Facebook and Instagram campaigns, we also deploy Google Ads, local SEO and AI search optimization, custom web design, 24/7 AI-powered lead follow-up, and automated patient reactivation — all anchored by proprietary frameworks like the Known/Found/Trusted model.",
+    "answer": "ChiroCandy lists Meta and Google Ads, SEO, website design, AI visibility, chat and SMS, Voice AI, reactivation and social media services. The proposal defines what is included, and each workflow has its own setup and staff responsibilities.",
     "category": "Working together"
   },
   {
     "question": "What is the difference between ChiroCandy's Done-For-You program and Training program?",
-    "answer": "In the Done-For-You (DFY) program, ChiroCandy handles your complete patient acquisition pipeline — creative production, ad management, SEO, and follow-up automation — so your team can focus entirely on clinical care. In the Training program, we coach and equip your internal staff to execute our proprietary playbooks in-house.",
+    "answer": "Done-For-You covers the execution listed in the agreement. The practice still owns approvals, exceptions and clinical decisions. Training is intended for an in-house implementation owner. Confirm current support, access and responsibilities in the written scope.",
     "category": "Working together"
   },
   {
@@ -31,7 +31,7 @@
   },
   {
     "question": "Do you require long-term contracts?",
-    "answer": "Marketing services begin with an initial 60-day setup and optimization period, then transition to month-to-month. Custom websites require a 12-month website agreement, including when bundled in a package. Your agreement covers the specific service and cancellation terms.",
+    "answer": "ChiroCandy publicly describes an initial 60-day period followed by month-to-month flexibility for marketing services, and a 12-month term for custom websites. Confirm renewal, notice and cancellation details in your agreement.",
     "category": "Costs and commitments"
   },
   {
@@ -46,12 +46,7 @@
   },
   {
     "question": "Where is the ChiroCandy team based?",
-    "answer": "ChiroCandy is headquartered in Conroe, Texas, with all marketing strategy, media buying, creative development, and client success managed by U.S.-based professionals dedicated to chiropractic practice growth.",
-    "category": "Working together"
-  },
-  {
-    "question": "How many offices does ChiroCandy serve?",
-    "answer": "ChiroCandy currently manages active marketing systems for approximately 200 chiropractic clinics nationwide, having partnered with more than 2,000 offices across the company's history since 2015.",
+    "answer": "ChiroCandy is based in Conroe, Texas. Ask who would be responsible for your engagement and who to contact for implementation or support.",
     "category": "Working together"
   },
   {
@@ -86,7 +81,7 @@
   },
   {
     "question": "Are leads the same as new patients?",
-    "answer": "No. A lead is an inquiry. That person may then book, attend, and become a patient. Reports should identify which stage is being counted and which system supplies the number. Ad-platform leads do not establish attended visits or collections.",
+    "answer": "An ad-platform lead is a reported result and can include duplicate or unqualified inquiries. Use practice records to verify confirmed bookings, attendance, patients and collections separately.",
     "category": "Measurement and results"
   },
   {
