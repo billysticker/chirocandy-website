@@ -1,80 +1,66 @@
 ---
 import ProgramLayout from '@/layouts/ProgramLayout.astro';
+
+const faqs = [
+  {
+    question: 'Who should own marketing implementation at the practice?',
+    answer: 'Assign a person who can make routine decisions, coordinate approvals and review results. Name a backup for time-sensitive work such as routing inquiries.',
+  },
+  {
+    question: 'How much staff time should we set aside?',
+    answer: 'Estimate time from the actual work: learning, practice, implementation and review. Check that the plan fits an ordinary clinic week and can handle gaps in front-desk coverage.',
+  },
+  {
+    question: 'Which program details should we confirm before enrolling?',
+    answer: 'Ask for the current curriculum, who can participate, access duration, the format and availability of support, feedback on work, costs and terms. Confirm what your staff must set up and run.',
+  },
+  {
+    question: 'Can we move to managed services if we need help?',
+    answer: 'Discuss managed support when your team lacks time or an implementation owner. Ask what would transfer, what you would continue to own and whether a separate scope or agreement is required.',
+  },
+];
 ---
 
 <ProgramLayout
-  title="Chiropractic Marketing Training Program | ChiroCandy Marketing, LLC"
-  description="ChiroCandy training teaches chiropractic teams to run ads, follow-up, SEO, and content in-house using the same playbooks we use."
+  title="Chiropractic Marketing Training for Practice Teams | ChiroCandy"
+  description="Assess staff capacity, ownership and implementation readiness before choosing in-house chiropractic marketing training or managed support."
   slug="training-program"
-  heroTitle="Chiropractic Marketing Training Program"
-  heroAnswer="The ChiroCandy Training Program teaches practice owners and clinic staff how to build, run, and scale patient acquisition systems internally using our battle-tested marketing playbooks."
-  faqs={[
-    {
-      question: 'Does my staff need prior marketing experience?',
-      answer:
-        'No. Our training is built specifically for chiropractic team members with zero technical or media buying background. We provide exact step-by-step SOPs and screen recordings for every action.',
-    },
-    {
-      question: 'How much time does the Training Program take each week?',
-      answer:
-        'Plan for an internal team member (marketing coordinator, front desk CA, or office manager) to dedicate 4 to 8 hours per week to practice growth: campaigns, follow-up, and content.',
-    },
-    {
-      question: 'Can we transition to Done-For-You later if our team gets too busy?',
-      answer:
-        'Yes. Many practices start with Training and later upgrade to Done-For-You as patient volume grows and internal staff bandwidth shifts to patient care and clinic administration.',
-    },
-    {
-      question: 'How is Training different from Done-For-You?',
-      answer:
-        'Training coaches your in-house staff to run ads, follow-up, SEO, and content using ChiroCandy playbooks. Done-For-You is the full-service engagement where ChiroCandy executes those systems for you.',
-    },
-  ]}
+  heroTitle="Is Chiropractic Marketing Training Right for Your Team?"
+  heroAnswer="ChiroCandy’s Training Program is for chiropractic practice owners evaluating in-house marketing. It helps to start with a named implementation owner, protected staff time and one defined workflow to improve. Confirm the current curriculum, access and support before enrolling."
+  dateModified="2026-12-28"
+  includeFaqSchema={false}
+  ctaLabel="Discuss team readiness on a discovery call"
+  faqs={faqs}
 >
-  <h2>What will your practice team learn?</h2>
-  <p class="answer-first">
-    The ChiroCandy Training Program transfers the exact frameworks, ad strategies, and follow-up automations responsible for driving over $450M in patient revenue into your internal clinic operations.
-  </p>
+  <h2>TL;DR</h2>
   <p>
-    Instead of outsourcing your marketing permanently, your team learns how to construct high-converting Meta and Google ad campaigns, produce educational authority videos, configure rapid lead follow-up workflows, and maintain dominant local SEO and AI search visibility.
+    Choose in-house training when someone on your team can learn, implement and review the work. Confirm what ChiroCandy will teach and support, what your team must operate and how you will tell whether the first workflow is working.
   </p>
 
-  <h2>Core curriculum modules</h2>
-  <ol>
-    <li>
-      <strong>Offer Design &amp; Copywriting:</strong> Crafting ethical, compliant chiropractic offers that attract ideal cash and insurance patients without devaluing your clinical expertise.
-    </li>
-    <li>
-      <strong>Meta &amp; Google Ads Architecture:</strong> Step-by-step campaign setup, local demographic targeting, budget pacing, and conversion pixel configuration on Facebook, Instagram, and Google Search.
-    </li>
-    <li>
-      <strong>Video Authority Framework:</strong> How to script, record, and publish high-retention short-form educational videos that position your doctor as the preeminent health authority in your community.
-    </li>
-    <li>
-      <strong>Automated Lead Conversion &amp; Scheduling:</strong> Building automated text and email nurture sequences that convert inbound online inquiries into confirmed Day 1 appointments.
-    </li>
-    <li>
-      <strong>Proprietary ChiroCandy Frameworks:</strong> Full operational mastery of the <a href="/frameworks/known-found-trusted/">Known/Found/Trusted</a> model, <a href="/frameworks/perfect-patient-tribe-turbine/">Perfect Patient Tribe Turbine</a>, and <a href="/frameworks/3d-x-framework/">3D-X Framework</a>.
-    </li>
-  </ol>
-
-  <h2>Who should choose Training over Done-For-You?</h2>
-  <p class="answer-first">
-    The Training Program is designed for practices that have an enthusiastic internal team member (marketing coordinator, front desk CA, or office manager) ready to dedicate 4 to 8 hours per week to practice growth.
-  </p>
-  <p>
-    If you want to develop proprietary marketing assets inside your practice, reduce long-term marketing overhead, and maintain complete hands-on control over your creative and messaging, training delivers the highest long-term return on investment. If your team is currently at maximum clinical capacity with zero administrative bandwidth, our <a href="/done-for-you-program/">Done-For-You program</a> is the recommended alternative.
-  </p>
-  <p>
-    Both programs sit on the same <a href="/get-new-patients/">Get New Patients</a> acquisition system.
-    See <a href="/case-studies/">case studies</a> for how the work looks in practice.
-  </p>
-
-  <h2>How training is delivered</h2>
+  <h2>Can your team implement what it learns?</h2>
   <ul>
-    <li><strong>On-Demand Video Modules &amp; Playbooks:</strong> Detailed SOPs, campaign templates, and video walk-throughs accessible 24/7.</li>
-    <li><strong>Live Coaching &amp; Q&amp;A Sessions:</strong> Regular strategy checkpoints with ChiroCandy media buyers to review active campaigns and troubleshoot performance.</li>
-    <li><strong>Campaign Creative &amp; Funnel Reviews:</strong> Direct expert feedback on your ads, copy, and landing pages before you spend ad budget.</li>
-    <li><strong>Swipe Files &amp; Plug-and-Play Assets:</strong> Proven ad scripts, email templates, SMS follow-up sequences, and graphic templates ready to deploy.</li>
+    <li><strong>Owner and backup.</strong> Name the person responsible for the first project and the person who covers it when they are unavailable.</li>
+    <li><strong>Time and capacity.</strong> Put learning, practice, implementation and review on the calendar. Verify there is clinic capacity to respond if the work creates new inquiries.</li>
+    <li><strong>Access and approvals.</strong> Confirm who controls the relevant accounts and who approves copy, budget, website changes and follow-up.</li>
+    <li><strong>One first assignment.</strong> Define what the team will deliver, who accepts it and what evidence will show that it works.</li>
   </ul>
+  <p>
+    For example, suppose an office manager can own a project but the front desk has limited coverage during busy hours. Start by assigning a backup and mapping how unanswered inquiries reach that person. Check whether the team can follow that process consistently before adding another source of inquiries. The <a href="/blog/chiropractic-advertising-leads-to-appointments/">lead-to-appointment guide</a> shows what to measure.
+  </p>
+
+  <h2>What should the Training Program scope say?</h2>
+  <p>
+    Ask for the current curriculum and how each topic is delivered. Confirm access duration, participant roles, coaching or feedback availability, which tools and accounts you need, who owns the work, and any separate software or media costs. If your first project involves ads or tracking, ask what privacy and platform rules apply to the proposed setup before implementing it.
+  </p>
+  <p>
+    For an example of ChiroCandy’s teaching approach, see <a href="/blog/the-top-10-marketing-strategies-for-growing-your-chiropractic-practice-in-2023/">Chiropractic Marketing Beyond Facebook</a>. Use the current written scope to confirm which materials and support are included in your program.
+  </p>
+
+  <h2>When should you consider managed help?</h2>
+  <p>
+    If the team can learn the material but lacks time to implement or maintain the workflow, compare the proposed responsibilities with the <a href="/done-for-you-program/">Done-For-You program</a>. Agree on who executes each task, owns the accounts and handles ongoing review. Use the <a href="/get-new-patients/">acquisition readiness guide</a> to check if the practice can handle additional demand.
+  </p>
+  <p>
+    Review training completion, installed workflows, inquiries, scheduled appointments and held visits separately. A team may finish an assignment before there is enough evidence to judge business results. Bring your staffing roles, available time and first workflow to the discovery call.
+  </p>
 </ProgramLayout>
